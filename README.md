@@ -72,7 +72,7 @@ The interface has no words, only icons, so it is the same in every language. A b
 | ![More time](docs/icons/plus.png) | **More time** | The time before it goes black, in minutes |
 | ![Run at sign-in](docs/icons/rocket.png) | **Run at sign-in** | Starts BlackCurtain in the tray when you sign in to Windows. The keyboard shortcut only works while it is in the tray |
 | ![Mark for remote viewers](docs/icons/badge.png) | **Mark for remote viewers** | Shows a small mark at the top of the picture that remote viewers get, so they know the monitors are black |
-| ![Keep awake while black](docs/icons/cup.png) | **Keep awake while black** | The PC does not go to sleep while the monitors are black. Not used on battery, or when it went black by itself |
+| ![Keep awake while black](docs/icons/cup.png) | **Keep awake while black** | The PC does not go to sleep while the monitors are black. Not used on battery |
 | ![Help](docs/icons/help.png) | **Help** | Opens the page on GitHub |
 | ![Exit](docs/icons/power.png) | **Exit** | Closes BlackCurtain and brings the screen back |
 
@@ -99,7 +99,7 @@ The interface has no words, only icons, so it is the same in every language. A b
 - **It is not a lock.** Anyone at the PC can bring the picture back. Press Win + L to lock Windows.
 - **Black is not off.** Black OLED pixels give no light and use less power, but the monitor is not in standby, which uses less still. Many OLED monitors run their pixel refresh in standby, so let yours sleep regularly. An LCD still has its backlight on.
 - **Clicks are held back** while the screen is black, so that you cannot click something you do not see. The keyboard is not held back.
-- **Goes black by itself** only if you turn it on. It waits while the PC is locked, while a video keeps the display on, and while a program fills the whole screen. Clicks from an AI agent or from remote count as activity, and a black screen that came by itself does not keep the PC awake. For long jobs, press the shortcut.
+- **Goes black by itself** only if you turn it on. It waits while the PC is locked, while a video keeps the display on, and while a program fills the whole screen. Only input at the PC itself counts, so an AI agent or a remote viewer who clicks does not hold it up.
 - **It sends nothing.** No network connections, no account, no ads, no telemetry. See the [privacy policy](PRIVACY.md).
 
 ### AI agents, remote desktop and recordings

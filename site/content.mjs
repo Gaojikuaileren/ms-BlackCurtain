@@ -51,7 +51,7 @@ export const ICONS = [
     ["plus", "More time", "The time before it goes black, in minutes"],
     ["rocket", "Run at sign-in", "Starts BlackCurtain in the tray when you sign in to Windows. The keyboard shortcut only works while it is in the tray"],
     ["badge", "Mark for remote viewers", "Shows a small mark at the top of the picture that remote viewers get, so they know the monitors are black"],
-    ["cup", "Keep awake while black", "The PC does not go to sleep while the monitors are black. Not used on battery, or when it went black by itself"],
+    ["cup", "Keep awake while black", "The PC does not go to sleep while the monitors are black. Not used on battery"],
     ["help", "Help", "Opens the page on GitHub"],
     ["power", "Exit", "Closes BlackCurtain and brings the screen back"],
   ]],
@@ -202,7 +202,7 @@ If you would rather not have the monitor disconnected, set the capture card to "
   },
   {
     slug: "automatic", title: "Go black when nobody is there", nav: "Automatic",
-    description: "Let BlackCurtain turn the monitors black after a few minutes without mouse or keyboard input, and see when it deliberately waits.",
+    description: "Let BlackCurtain turn the monitors black when nobody has used the mouse or keyboard at the PC for a few minutes, even while an AI agent works on it.",
     body: `
 :::key
 Turn on ![Go black when idle](/icons/timer.png) in the panel and choose the minutes with − and +. A mouse movement or any key brings the picture back.
@@ -210,22 +210,30 @@ Turn on ![Go black when idle](/icons/timer.png) in the panel and choose the minu
 
 This is off until you turn it on.
 
+## Whose input counts
+
+Only the mouse, keyboard, touchpad and touchscreen at the PC count. Clicks and typing from an AI agent or a remote viewer do not start the minutes again, so the monitors go black while the agent works. Input that BlackCurtain cannot place counts as yours.
+
+If you only watch the agent and touch nothing, the monitors go black as well. Move the mouse to get the picture back.
+
 ## When it waits
 
 BlackCurtain does not go black by itself while
 
 - the PC is locked,
-- a program keeps the display on, as most video players do while a video plays,
+- a program keeps the display on, as most video players do while a video plays. If the monitors never go black by themselves, an app may be doing this. Use the shortcut then,
 - a program fills the whole screen, for example a game or a remote desktop window,
-- an AI agent or a remote viewer uses the mouse or keyboard. Windows counts that as activity, and the minutes start again.
-
-If an agent is about to work for hours, press the shortcut yourself.
+- you are signed in to this PC through Microsoft Remote Desktop. The monitors show the lock screen then.
 
 ## Coming back
 
-Only the mouse and keyboard at the PC bring the picture back from an automatic black screen. Someone who works on the PC from remote does not light up your room.
+Only input at the PC brings the picture back from an automatic black screen. An AI agent or someone who works on the PC from remote does not light up your room.
 
-An automatic black screen does not keep the PC awake. If Windows is set to sleep after a while, it still does. For a [job that has to run all night](/guides/overnight-oled/), use the button or the shortcut.
+## Sleep and standby
+
+While ![Keep awake while black](/icons/cup.png) is on, the PC does not go to sleep after it went black, unless it runs on battery. Choose fewer minutes than Windows waits before it sleeps, or the PC is asleep before BlackCurtain gets its turn.
+
+Windows may still switch the monitors off after the time you set there, which saves more power. As soon as an AI agent or a remote viewer uses the PC, BlackCurtain keeps them on, so that the picture is not lost. A black screen that you started yourself always keeps them on.
 `,
   },
   {
@@ -290,6 +298,7 @@ You find the VID and PID of a device in Device Manager: open its properties, cho
 - Disconnecting a monitor on AMD and Intel graphics
 - Single AI apps. Only the capture functions of Windows that such apps use have been tested
 - Remote programs other than Parsec, for example Sunlogin
+- The automatic mode with a touchpad or a touchscreen
 - Windows on ARM
 `,
   },
@@ -330,7 +339,7 @@ Your own mouse clicks are held back while the monitors are black, so you cannot 
 
 ## Good to know
 
-- **Start it yourself.** The [automatic mode](/docs/automatic/) waits for a few minutes without input, and the agent's clicks and typing count as input.
+- **If you forget the shortcut,** the [automatic mode](/docs/automatic/) can do it. It goes by the mouse and keyboard at the PC, so the agent's clicks do not hold it up.
 - **Leave ![Keep awake while black](/icons/cup.png) on,** so that Windows does not go to sleep in the middle of a task. It is on by default and does nothing on battery.
 - **The agent sees a small mark** at the top of the picture. If it covers something that the agent needs, turn it off with ![Mark for remote viewers](/icons/badge.png).
 - **The PC is unlocked.** Anyone who sits down at it can bring the picture back. Use this in a place where that is fine.
@@ -383,7 +392,7 @@ So black saves part of the power, and standby saves nearly all of it. Your monit
 3. In the morning, double-click.
 4. Let the monitor go to standby at some point during the day. Many OLED monitors run their [pixel refresh](/guides/oled-black-screen/) only then.
 
-Use the shortcut for this and not the [automatic mode](/docs/automatic/). A black screen that came by itself does not keep the PC awake.
+The [automatic mode](/docs/automatic/) works for this as well and keeps the PC awake too. After it, Windows may also switch the monitors off as you set it, so they reach standby in the same night.
 `,
   },
   {
@@ -415,7 +424,7 @@ When you connect to your own PC with an app like Parsec or Sunlogin (向日葵),
 
 The black screen does not belong to a session. It stays when you disconnect, when you change to another app, and when an [AI agent](/guides/ai-agent-black-screen/) carries on after you.
 
-If you forget step 2, the [automatic mode](/docs/automatic/) can do it later. It waits for some minutes without any input, and what you do from remote counts as input.
+If you forget step 2, the [automatic mode](/docs/automatic/) can do it later. What you do from remote does not hold it up.
 
 ## Does it work with my app?
 
@@ -498,7 +507,7 @@ export const FAQ = [
     ["ai-screenshots", "Can an AI agent still take screenshots while the screen is black?", `Yes. An agent that takes screenshots through Windows gets the normal picture, because Windows leaves the black window out of every screen capture. Its clicks and typing reach the programs as usual. The only addition is a small mark at the top of the picture, and you can turn it off. See [AI agents and a black monitor](/guides/ai-agent-black-screen/).`],
     ["ai-lock", "Why not just lock the PC while the AI works?", `Because an agent that uses your desktop needs it unlocked. OpenAI, for example, [tells Windows users](https://learn.chatgpt.com/docs/computer-use) to keep the device unlocked for tasks that go on while they are away. BlackCurtain leaves the desktop unlocked and only takes the picture off the monitor. It does not protect the PC from someone who sits down at it.`],
     ["ai-which", "Which AI tools does it work with?", `It should work with every tool that captures the screen through Windows. All three functions that Windows offers for this have been tested and return the normal picture. The AI apps themselves have not been tested one by one yet. If one of them sees black, please [report it](https://github.com/Gaojikuaileren/BlackCurtain/issues).`],
-    ["awake", "Does the PC stay awake all night?", `Yes, if you start the black screen with the button or the shortcut and leave the cup icon on, which is the default. A laptop has to be plugged in. If the screen went black by itself after some minutes, Windows still goes to sleep as you set it.`],
+    ["awake", "Does the PC stay awake all night?", `Yes, as long as the cup icon is on, which is the default, and a laptop is plugged in. It does not matter whether you pressed the shortcut or the screen went black by itself.`],
     ["power", "Does a black screen save electricity?", `On an OLED monitor it saves some, on an LCD hardly any. One [measured QD-OLED monitor](https://hwbusters.com/monitors/asrock-taichi-tco27qxa-500hz-qd-oled-monitor-review/7/) used 65 W for a white picture, 28 W for a black one and less than 1 W in standby. If nothing has to see the screen, standby is the better choice. More in [running a project overnight](/guides/overnight-oled/).`],
   ]],
   ["Remote and recording", [

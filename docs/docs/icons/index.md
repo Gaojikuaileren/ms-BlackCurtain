@@ -35,7 +35,7 @@ BlackCurtain has no text in its interface, so it is the same in every language. 
 | ![More time](https://blackcurtain.pages.dev/icons/plus.png) | **More time** | The time before it goes black, in minutes |
 | ![Run at sign-in](https://blackcurtain.pages.dev/icons/rocket.png) | **Run at sign-in** | Starts BlackCurtain in the tray when you sign in to Windows. The keyboard shortcut only works while it is in the tray |
 | ![Mark for remote viewers](https://blackcurtain.pages.dev/icons/badge.png) | **Mark for remote viewers** | Shows a small mark at the top of the picture that remote viewers get, so they know the monitors are black |
-| ![Keep awake while black](https://blackcurtain.pages.dev/icons/cup.png) | **Keep awake while black** | The PC does not go to sleep while the monitors are black. Not used on battery, or when it went black by itself |
+| ![Keep awake while black](https://blackcurtain.pages.dev/icons/cup.png) | **Keep awake while black** | The PC does not go to sleep while the monitors are black. Not used on battery |
 | ![Help](https://blackcurtain.pages.dev/icons/help.png) | **Help** | Opens the page on GitHub |
 | ![Exit](https://blackcurtain.pages.dev/icons/power.png) | **Exit** | Closes BlackCurtain and brings the screen back |
 

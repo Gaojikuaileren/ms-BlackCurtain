@@ -29,7 +29,7 @@ Your own mouse clicks are held back while the monitors are black, so you cannot 
 
 ## Good to know
 
-- **Start it yourself.** The [automatic mode](https://blackcurtain.pages.dev/docs/automatic/) waits for a few minutes without input, and the agent's clicks and typing count as input.
+- **If you forget the shortcut,** the [automatic mode](https://blackcurtain.pages.dev/docs/automatic/) can do it. It goes by the mouse and keyboard at the PC, so the agent's clicks do not hold it up.
 - **Leave ![Keep awake while black](https://blackcurtain.pages.dev/icons/cup.png) on,** so that Windows does not go to sleep in the middle of a task. It is on by default and does nothing on battery.
 - **The agent sees a small mark** at the top of the picture. If it covers something that the agent needs, turn it off with ![Mark for remote viewers](https://blackcurtain.pages.dev/icons/badge.png).
 - **The PC is unlocked.** Anyone who sits down at it can bring the picture back. Use this in a place where that is fine.

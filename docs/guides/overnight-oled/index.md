@@ -37,4 +37,4 @@ So black saves part of the power, and standby saves nearly all of it. Your monit
 3. In the morning, double-click.
 4. Let the monitor go to standby at some point during the day. Many OLED monitors run their [pixel refresh](https://blackcurtain.pages.dev/guides/oled-black-screen/) only then.
 
-Use the shortcut for this and not the [automatic mode](https://blackcurtain.pages.dev/docs/automatic/). A black screen that came by itself does not keep the PC awake.
+The [automatic mode](https://blackcurtain.pages.dev/docs/automatic/) works for this as well and keeps the PC awake too. After it, Windows may also switch the monitors off as you set it, so they reach standby in the same night.

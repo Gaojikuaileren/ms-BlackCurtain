@@ -38,7 +38,7 @@ It should work with every tool that captures the screen through Windows. All thr
 
 ### Does the PC stay awake all night?
 
-Yes, if you start the black screen with the button or the shortcut and leave the cup icon on, which is the default. A laptop has to be plugged in. If the screen went black by itself after some minutes, Windows still goes to sleep as you set it.
+Yes, as long as the cup icon is on, which is the default, and a laptop is plugged in. It does not matter whether you pressed the shortcut or the screen went black by itself.
 
 ### Does a black screen save electricity?
 

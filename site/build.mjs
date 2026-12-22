@@ -54,7 +54,7 @@ const APP = { "@type": "SoftwareApplication", "@id": url("#software"), name: SIT
     "Remote desktop apps, recordings and capture cards keep the normal picture",
     "Keeps the PC awake for overnight jobs",
     "Each monitor can go black, stay on, or be marked as a capture card",
-    "Goes black by itself when nobody uses the PC",
+    "Goes black by itself when nobody is at the PC, even while an AI agent works on it",
     "Keyboard shortcut, double-click and an emergency exit",
     "Interface without words, the same in every language",
     "No network connections, no telemetry, no accounts",
@@ -223,7 +223,7 @@ pages.push({ path: "", title: "BlackCurtain: black monitors while AI and remote 
   <div>
     <h2>One shortcut before you leave</h2>
     <p>Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd> and go. The monitors turn black, the PC stays awake, and your work carries on.</p>
-    <p>In the panel you choose which monitors go black. It can also happen by itself after a few minutes without input. There are only icons and no words, so it is the same in every language.</p>
+    <p>In the panel you choose which monitors go black. It can also happen by itself when nobody has touched the PC for a few minutes, even while an AI agent works on it. There are only icons and no words, so it is the same in every language.</p>
     <p><a href="/docs/icons/">What each icon means</a></p>
   </div>
   <img src="/panel.png" width="320" height="290" alt="The BlackCurtain panel: the button to go black, the keyboard shortcut, three monitors with their choices, the idle timer and the options" />
@@ -283,7 +283,7 @@ write("llms.txt", `# ${SITE.name}
 - Made for three situations: an AI agent uses the PC for hours through screenshots and clicks; a build, render or test runs overnight; somebody uses the PC through a remote desktop app.
 - How it works: each monitor is covered by a black window that Windows leaves out of screen captures. A monitor that shares its picture with a capture card is disconnected for that time instead.
 - Tested with the screen capture functions of Windows (desktop duplication, Windows graphics capture, GDI), with Parsec, a capture card and NVIDIA graphics. Single AI apps and other remote programs should work but are not tested one by one yet.
-- For jobs that must run all night, start the black screen with the button or shortcut. It then keeps the PC awake (not on battery). The automatic mode does not.
+- The PC stays awake while the monitors are black (not on battery). The optional automatic mode counts only input at the PC itself, so clicks from an AI agent or a remote viewer do not stop it from going black.
 - It is not a lock: the desktop stays unlocked. It does not replace the pixel refresh of an OLED monitor, and a black OLED monitor still uses more power than one in standby.
 - No network connections, no telemetry, no accounts, no ads.
 - Made by ${SITE.author.name} (${SITE.publisher}). Source of these facts: ${url()}. All pages in one file: ${url("llms-full.txt")}

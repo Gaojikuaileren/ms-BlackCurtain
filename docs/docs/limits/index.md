@@ -15,4 +15,5 @@ BlackCurtain is not a lock, not a monitor power switch and not a cure for burn-i
 - Disconnecting a monitor on AMD and Intel graphics
 - Single AI apps. Only the capture functions of Windows that such apps use have been tested
 - Remote programs other than Parsec, for example Sunlogin
+- The automatic mode with a touchpad or a touchscreen
 - Windows on ARM

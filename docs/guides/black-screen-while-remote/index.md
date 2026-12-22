@@ -24,7 +24,7 @@ When you connect to your own PC with an app like Parsec or Sunlogin (向日葵),
 
 The black screen does not belong to a session. It stays when you disconnect, when you change to another app, and when an [AI agent](https://blackcurtain.pages.dev/guides/ai-agent-black-screen/) carries on after you.
 
-If you forget step 2, the [automatic mode](https://blackcurtain.pages.dev/docs/automatic/) can do it later. It waits for some minutes without any input, and what you do from remote counts as input.
+If you forget step 2, the [automatic mode](https://blackcurtain.pages.dev/docs/automatic/) can do it later. What you do from remote does not hold it up.
 
 ## Does it work with my app?
 
