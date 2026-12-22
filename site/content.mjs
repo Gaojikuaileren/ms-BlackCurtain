@@ -19,7 +19,7 @@ export const SITE = {
   publisher: "GaojiKuaileren",
   os: "Windows 10 (version 2004 or newer) or Windows 11",
 
-  googleVerification: "", // the content="…" value Search Console gives for the "HTML tag" method
+  googleVerification: "3-P0Gggj4h_8FEGWjD8w4hryCDer5nWKGT3ZkISDuso", // the content="…" value Search Console gives for the "HTML tag" method
   indexNowKey: "b7f1c0a94e5d4c2f8a36d1e09b5c7f42", // public by design: proves that whoever submits addresses owns the site
 };
 
