@@ -50,7 +50,9 @@ const APP = { "@type": "SoftwareApplication", "@id": url("#software"), name: SIT
   ...(SITE.store ? { downloadUrl: SITE.store, installUrl: SITE.store } : {}),
   featureList: [
     "Turns monitors black while the PC keeps running",
-    "Remote desktop apps and screen captures keep the normal picture",
+    "AI agents that take screenshots keep the normal picture",
+    "Remote desktop apps, recordings and capture cards keep the normal picture",
+    "Keeps the PC awake for overnight jobs",
     "Each monitor can go black, stay on, or be marked as a capture card",
     "Goes black by itself when nobody uses the PC",
     "Keyboard shortcut, double-click and an emergency exit",
@@ -110,7 +112,7 @@ ${!page.path && SITE.googleVerification ? `<meta name="google-site-verification"
 <meta property="og:image" content="${url("og.png")}" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="${SITE.name}: ${SITE.tagline.toLowerCase()}" />
+<meta property="og:image:alt" content="${SITE.name}. ${SITE.tagline}" />
 <meta name="twitter:card" content="summary_large_image" />
 ${page.markdown ? `<link rel="alternate" type="text/markdown" href="/${page.path}index.md" />\n` : ""}<link rel="stylesheet" href="/site.css" />
 ${jsonLd(page)}
@@ -165,11 +167,11 @@ for (const p of PAGES) prose({ ...p, crumbs: [[p.title, p.path]] });
 const hub = (p, title, description, items, section) => pages.push({ path: p, title, description, section, crumbs: [[title, p]], type: "CollectionPage",
   html: `<div class="wrap page"><article><h1>${esc(title)}</h1><p class="lede">${esc(description)}</p>${listPage(items, p.slice(0, -1))}</article></div>` });
 hub("docs/", "Manual", "How to use BlackCurtain: going black, coming back, remote viewing, capture cards, and what every icon means.", DOCS, "docs");
-hub("guides/", "Guides", "Plain answers about black screens, OLED monitors and working on a PC from remote, with or without BlackCurtain.", GUIDES, "guides");
+hub("guides/", "Guides", "Plain answers about AI agents, overnight jobs, remote desktop and OLED monitors, with or without BlackCurtain.", GUIDES, "guides");
 
 const faqAll = FAQ.flatMap(([, items]) => items);
 pages.push({ path: "faq/", title: "Questions and answers", metaTitle: "BlackCurtain FAQ: questions and answers", section: "faq", crumbs: [["FAQ", "faq/"]], type: "FAQPage",
-  description: "Short answers about BlackCurtain: remote desktop and Parsec, capture cards, OLED burn-in, languages, safety, privacy and requirements.",
+  description: "Short answers about BlackCurtain: AI agents and screenshots, overnight jobs, remote desktop, capture cards, power use, OLED burn-in, safety and privacy.",
   schema: { mainEntity: faqAll.map(([id, q, a]) => ({ "@type": "Question", "@id": url(`faq/#${id}`), name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })) },
   markdown: `# Questions and answers\n\n${FAQ.map(([t, items]) => `## ${t}\n\n${items.map(([, q, a]) => `### ${q}\n\n${a.replace(/\]\(\//g, `](${SITE.origin}/`)}`).join("\n\n")}`).join("\n\n")}\n`,
   html: `<div class="wrap page"><article><h1>Questions and answers</h1>${FAQ.map(([t, items]) =>
@@ -177,41 +179,52 @@ pages.push({ path: "faq/", title: "Questions and answers", metaTitle: "BlackCurt
 
 /* ------------------------------------------------------------------ home */
 
-const desk = `<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#2c3a4f"/><circle cx="250" cy="52" r="26" fill="#e7c66b"/><path d="M0 200 90 96l62 66 46-44 122 82z" fill="#3f5f58"/><path d="M0 200 60 140l70 60z" fill="#547a6a"/><rect x="34" y="34" width="150" height="104" rx="5" fill="#f4f4f2"/><rect x="34" y="34" width="150" height="16" rx="5" fill="#d4d6da"/><g fill="#9aa0a8"><rect x="46" y="62" width="86" height="6" rx="3"/><rect x="46" y="76" width="120" height="6" rx="3"/><rect x="46" y="90" width="104" height="6" rx="3"/><rect x="46" y="104" width="64" height="6" rx="3"/></g><rect y="186" width="320" height="14" fill="#171c24"/><g fill="#8f98a6"><rect x="136" y="190" width="6" height="6" rx="1"/><rect x="148" y="190" width="6" height="6" rx="1"/><rect x="160" y="190" width="6" height="6" rx="1"/><rect x="172" y="190" width="6" height="6" rx="1"/></g></svg>`;
+const desk = `<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#2c3a4f"/><circle cx="250" cy="52" r="26" fill="#e7c66b"/><path d="M0 200 90 96l62 66 46-44 122 82z" fill="#3f5f58"/><path d="M0 200 60 140l70 60z" fill="#547a6a"/><rect x="34" y="34" width="150" height="104" rx="5" fill="#f4f4f2"/><rect x="34" y="34" width="150" height="16" rx="5" fill="#d4d6da"/><g fill="#9aa0a8"><rect x="46" y="62" width="86" height="6" rx="3"/><rect x="46" y="76" width="120" height="6" rx="3"/><rect x="46" y="90" width="104" height="6" rx="3"/><rect x="46" y="104" width="64" height="6" rx="3"/></g><path d="M150 108v22l5.4-5 3.6 8.2 3.8-1.6-3.6-8h7.4z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><rect y="186" width="320" height="14" fill="#171c24"/><g fill="#8f98a6"><rect x="136" y="190" width="6" height="6" rx="1"/><rect x="148" y="190" width="6" height="6" rx="1"/><rect x="160" y="190" width="6" height="6" rx="1"/><rect x="172" y="190" width="6" height="6" rx="1"/></g></svg>`;
 
 const card = (icon, h, p, href, more) => `<a class="card" href="${href}">${glyph(icon, 44)}<h3>${h}</h3><p>${p}</p><span>${more}</span></a>`;
 
-pages.push({ path: "", title: `${SITE.name}: ${SITE.tagline.toLowerCase()}`, crumbs: [],
-  metaTitle: "BlackCurtain: black out your monitors while the PC keeps working",
-  description: "A small Windows app that turns your monitors black while remote desktop, streams and capture cards keep the normal picture. Made for OLED monitors and remote work.",
+pages.push({ path: "", title: "BlackCurtain: black monitors while AI and remote desktop keep working", crumbs: [],
+  description: "A small Windows app that turns your monitors black while AI agents, remote desktop and capture cards keep the normal picture. For overnight jobs and OLED monitors.",
   html: `
 <section class="hero wrap">
-  <h1>Your monitor goes black. Everyone else still sees the picture.</h1>
-  <p class="lede">BlackCurtain turns the monitors of your Windows PC black while it keeps working. Remote desktop, streams and capture cards still get the normal picture.</p>
+  <h1>Your monitor goes black. Your AI still sees the screen.</h1>
+  <p class="lede">BlackCurtain turns the monitors of your Windows PC black while the work goes on. AI agents, remote desktop and capture cards still get the normal picture.</p>
   <div class="actions">${CTA}<a class="btn ghost" href="/docs/getting-started/">Read the manual</a></div>
   <div class="demo">
     <input type="checkbox" id="black" checked aria-label="Turn the monitor in this picture black" />
     <figure class="monitor"><div class="screen">${desk}<div class="curtain"></div><div class="curtain right"></div></div><div class="foot"></div><figcaption>The monitor on your desk</figcaption></figure>
     <label for="black" title="Go black / bring the screen back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 3.2C11.7 10.4 9 14.1 3 14.9M12 3.2c.3 7.2 3 10.9 9 11.7"/></svg></label>
-    <figure class="phone"><div class="screen">${desk}<img class="mark-remote" src="/badge.png" alt="" width="42" height="24" /></div><figcaption>What you see from remote</figcaption></figure>
+    <figure class="phone"><div class="screen">${desk}<img class="mark-remote" src="/badge.png" alt="" width="42" height="24" /></div><figcaption>What your AI and remote desktop see</figcaption></figure>
   </div>
 </section>
 
 <section class="wrap">
-  <h2>What it is for</h2>
+  <h2>When you are not the one looking at the screen</h2>
   <div class="cards">
-    ${card("off", "Working from remote", "You use your PC from another place. The monitor at home stays dark, and nobody in the room reads along.", "/guides/black-screen-while-remote/", "Ways to do it")}
-    ${card("moon", "OLED monitors", "Black OLED pixels are switched off. Hours in which nobody looks at the monitor do not wear it.", "/guides/oled-black-screen/", "What helps, what does not")}
-    ${card("camera", "Capture cards", "A normal black window ends up in the recording. BlackCurtain disconnects the monitor for that time instead.", "/docs/capture-card/", "How that works")}
+    ${card("mouse", "An AI agent works on your PC", "It takes screenshots and clicks for hours, and it needs an unlocked desktop for that. You do not have to sit there, and the monitor does not have to show it.", "/guides/ai-agent-black-screen/", "AI agents and a black monitor")}
+    ${card("moon", "Your project runs all night", "A build, a render or a long test goes on until morning. One shortcut turns the monitor black and keeps the PC awake, so your OLED does not light an empty room.", "/guides/overnight-oled/", "Overnight without a lit monitor")}
+    ${card("off", "You connect from somewhere else", "You use your PC through Parsec, Sunlogin or another remote desktop app. The monitor at home stays dark, and nobody there reads along.", "/guides/black-screen-while-remote/", "Black monitor, normal remote picture")}
   </div>
+</section>
+
+<section class="wrap">
+  <h2>Only the monitor goes black</h2>
+  <p class="lede">Windows itself leaves the black window out of screen captures. The programs that look at your screen need no setting and no plug-in.</p>
+  <ul class="facts">
+    <li><b>Screenshots by AI agents.</b> The agent gets the normal desktop in every screenshot.</li>
+    <li><b>Programs that read the screen.</b> Text recognition and test tools that work from screenshots get the normal picture.</li>
+    <li><b>Remote desktop, streams and recordings.</b> Viewers see everything, plus a small mark that says your monitors are black. You can turn the mark off.</li>
+    <li><b>Capture cards.</b> If a card shows the same picture as your monitor, the monitor is <a href="/docs/capture-card/">disconnected for that time</a>, and the card keeps its picture.</li>
+    <li><b>Clicks and typing.</b> Input from an agent or a remote viewer reaches the programs and does not end the black screen by accident.</li>
+  </ul>
 </section>
 
 <section class="wrap split">
   <div>
-    <h2>No words, only icons</h2>
-    <p>Everything is in one panel above the taskbar. Each monitor can go black, stay on, or be marked as a capture card. Below that you set after how many minutes it goes black by itself.</p>
-    <p>There is no text to translate, so it is the same in every language. The manual explains each icon.</p>
-    <p><a href="/docs/icons/">Icon reference</a></p>
+    <h2>One shortcut before you leave</h2>
+    <p>Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd> and go. The monitors turn black, the PC stays awake, and your work carries on.</p>
+    <p>In the panel you choose which monitors go black. It can also happen by itself after a few minutes without input. There are only icons and no words, so it is the same in every language.</p>
+    <p><a href="/docs/icons/">What each icon means</a></p>
   </div>
   <img src="/panel.png" width="320" height="290" alt="The BlackCurtain panel: the button to go black, the keyboard shortcut, three monitors with their choices, the idle timer and the options" />
 </section>
@@ -229,17 +242,17 @@ pages.push({ path: "", title: `${SITE.name}: ${SITE.tagline.toLowerCase()}`, cru
 <section class="wrap">
   <h2>Good to know before you install it</h2>
   <ul class="facts">
-    <li><b>It is not a lock.</b> Anyone at the PC can bring the picture back.</li>
-    <li><b>It does not switch the monitor off.</b> OLED monitors still need standby for their own pixel refresh.</li>
+    <li><b>It is not a lock.</b> The desktop stays unlocked so that your agent can work. Anyone at the PC can bring the picture back.</li>
+    <li><b>Black is not off.</b> An OLED monitor uses less power when it is black, but standby uses less still, and the monitor needs standby for its own pixel refresh.</li>
     <li><b>It sends nothing.</b> No network connections, no account, no ads, no telemetry.</li>
     <li><b>It needs ${SITE.os}.</b> Older versions cannot keep a window out of screen captures.</li>
-    <li><b>Tested with Parsec and NVIDIA graphics so far.</b> The rest is listed under <a href="/docs/limits/">limits</a>.</li>
+    <li><b>Tested so far</b> with the capture functions of Windows, Parsec, a capture card and NVIDIA graphics. The rest is listed under <a href="/docs/limits/">limits</a>.</li>
   </ul>
 </section>
 
 <section class="wrap">
   <h2>Common questions</h2>
-  ${["remote-see", "difference-monitor-off", "burn-in", "stuck"].map((id) => faqAll.find((f) => f[0] === id)).map(([id, q, a]) => `<section class="qa"><h3><a href="/faq/#${id}">${esc(q)}</a></h3>${md(a).html}</section>`).join("")}
+  ${["ai-screenshots", "ai-lock", "power", "difference-monitor-off", "stuck"].map((id) => faqAll.find((f) => f[0] === id)).map(([id, q, a]) => `<section class="qa"><h3><a href="/faq/#${id}">${esc(q)}</a></h3>${md(a).html}</section>`).join("")}
   <p><a href="/faq/">All questions</a></p>
 </section>` });
 
@@ -267,9 +280,11 @@ write("llms.txt", `# ${SITE.name}
 
 - Needs ${SITE.os}, on x64.
 - Status: ${SITE.store ? `available in the Microsoft Store: ${SITE.store}` : "not released yet. It is coming to the Microsoft Store."}
+- Made for three situations: an AI agent uses the PC for hours through screenshots and clicks; a build, render or test runs overnight; somebody uses the PC through a remote desktop app.
 - How it works: each monitor is covered by a black window that Windows leaves out of screen captures. A monitor that shares its picture with a capture card is disconnected for that time instead.
-- Tested with Parsec and with NVIDIA graphics. Other remote programs should work but are not tested yet.
-- It is not a lock, and it does not replace the pixel refresh of an OLED monitor.
+- Tested with the screen capture functions of Windows (desktop duplication, Windows graphics capture, GDI), with Parsec, a capture card and NVIDIA graphics. Single AI apps and other remote programs should work but are not tested one by one yet.
+- For jobs that must run all night, start the black screen with the button or shortcut. It then keeps the PC awake (not on battery). The automatic mode does not.
+- It is not a lock: the desktop stays unlocked. It does not replace the pixel refresh of an OLED monitor, and a black OLED monitor still uses more power than one in standby.
 - No network connections, no telemetry, no accounts, no ads.
 - Made by ${SITE.author.name} (${SITE.publisher}). Source of these facts: ${url()}. All pages in one file: ${url("llms-full.txt")}
 

@@ -4,11 +4,11 @@
 
 ### What is BlackCurtain?
 
-BlackCurtain is a small Windows app that turns your monitors black while the PC keeps running. Remote desktop apps, streams and capture cards still get the normal picture. It is made for people who use their PC from another place, and for owners of OLED monitors who do not want them lit while nobody is looking.
+BlackCurtain is a small Windows app that turns your monitors black while the PC keeps running. AI agents, remote desktop apps, recordings and capture cards still get the normal picture. It is made for people who let an AI agent work on their PC for hours, who run projects overnight, or who use their PC from another place, and who do not want the monitor lit for that.
 
 ### Why not just switch the monitor off?
 
-Often you can, and then you do not need BlackCurtain. It helps when the picture is still needed somewhere else. Many monitors vanish from Windows when they are switched off, windows jump to other screens, and a remote session can lose its picture. With BlackCurtain the monitor stays connected and is simply black. There is a [comparison of all the ways](https://blackcurtain.pages.dev/guides/black-screen-or-monitor-off/).
+Often you can, and then you do not need BlackCurtain. It helps when something still needs the picture: an AI agent, a remote session, a recording. Many monitors vanish from Windows when they are switched off, windows jump to other screens, and an agent or a remote session can lose its picture. With BlackCurtain the monitor stays connected and is simply black. There is a [comparison of all the ways](https://blackcurtain.pages.dev/guides/black-screen-or-monitor-off/).
 
 ### Which languages does it support?
 
@@ -22,6 +22,28 @@ Windows 10 version 2004 or newer, or Windows 11, on a 64-bit Intel or AMD PC. Ol
 
 It is coming to the Microsoft Store. It is not available yet. The [project on GitHub](https://github.com/Gaojikuaileren/BlackCurtain) will have the news.
 
+## AI agents and overnight jobs
+
+### Can an AI agent still take screenshots while the screen is black?
+
+Yes. An agent that takes screenshots through Windows gets the normal picture, because Windows leaves the black window out of every screen capture. Its clicks and typing reach the programs as usual. The only addition is a small mark at the top of the picture, and you can turn it off. See [AI agents and a black monitor](https://blackcurtain.pages.dev/guides/ai-agent-black-screen/).
+
+### Why not just lock the PC while the AI works?
+
+Because an agent that uses your desktop needs it unlocked. OpenAI, for example, [tells Windows users](https://learn.chatgpt.com/docs/computer-use) to keep the device unlocked for tasks that go on while they are away. BlackCurtain leaves the desktop unlocked and only takes the picture off the monitor. It does not protect the PC from someone who sits down at it.
+
+### Which AI tools does it work with?
+
+It should work with every tool that captures the screen through Windows. All three functions that Windows offers for this have been tested and return the normal picture. The AI apps themselves have not been tested one by one yet. If one of them sees black, please [report it](https://github.com/Gaojikuaileren/BlackCurtain/issues).
+
+### Does the PC stay awake all night?
+
+Yes, if you start the black screen with the button or the shortcut and leave the cup icon on, which is the default. A laptop has to be plugged in. If the screen went black by itself after some minutes, Windows still goes to sleep as you set it.
+
+### Does a black screen save electricity?
+
+On an OLED monitor it saves some, on an LCD hardly any. One [measured QD-OLED monitor](https://hwbusters.com/monitors/asrock-taichi-tco27qxa-500hz-qd-oled-monitor-review/7/) used 65 W for a white picture, 28 W for a black one and less than 1 W in standby. If nothing has to see the screen, standby is the better choice. More in [running a project overnight](https://blackcurtain.pages.dev/guides/overnight-oled/).
+
 ## Remote and recording
 
 ### Can remote viewers still see my screen while it is black?
@@ -31,6 +53,10 @@ Yes. The black window is left out of screen captures by Windows itself, so the r
 ### Does it work with Parsec?
 
 Yes, it has been tested with Parsec. You see and control the PC as usual while its monitors are black.
+
+### Does it work with Sunlogin (向日葵)?
+
+It should, because Sunlogin captures the screen in software, but it has not been tested yet. Sunlogin also has its own [privacy screen](https://service.oray.com/question/6011.html), which can be all black during a session. BlackCurtain does not depend on a session: the monitor is black before you connect and stays black after you disconnect.
 
 ### Does it work with other remote desktop apps, OBS or Discord?
 
@@ -56,7 +82,7 @@ On an OLED, yes. The window is pure black, and a black OLED pixel gives no light
 
 ### Does it make sense without an OLED?
 
-Yes, if you want the monitor to be dark while you work from remote or while the PC does something overnight. An LCD still glows a little, because its backlight stays on.
+Yes, if you want the monitor to be dark while you work from remote or while an agent works on the PC. An LCD still glows a little, because its backlight stays on.
 
 ## Safety and privacy
 

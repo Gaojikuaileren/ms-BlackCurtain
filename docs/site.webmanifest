@@ -1,7 +1,7 @@
 {
   "name": "BlackCurtain",
   "short_name": "BlackCurtain",
-  "description": "BlackCurtain is a small Windows app that turns your monitors black while the PC keeps running, so that remote desktop apps, streams and capture cards still get the normal picture.",
+  "description": "BlackCurtain is a small Windows app that turns your monitors black while the PC keeps working, so that AI agents, remote desktop apps, recordings and capture cards still get the normal picture.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#000000",

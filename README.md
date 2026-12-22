@@ -1,8 +1,14 @@
 # BlackCurtain
 
-**Your monitor goes black. Everyone else still sees the picture.**
+**Your monitor goes black. Your AI still sees the screen.**
 
-BlackCurtain is a small Windows app that turns your monitors black while the PC keeps running, so that remote desktop apps, streams and capture cards still get the normal picture. It is made for OLED monitors and for people who use their PC from another place.
+BlackCurtain is a small Windows app that turns your monitors black while the PC keeps working, so that AI agents, remote desktop apps, recordings and capture cards still get the normal picture.
+
+| When | What it does for you |
+|---|---|
+| [An AI agent works on your PC](https://blackcurtain.pages.dev/guides/ai-agent-black-screen/) for hours | The desktop stays unlocked, screenshots and clicks work as usual, and the monitor is black |
+| [Your project runs all night](https://blackcurtain.pages.dev/guides/overnight-oled/) | The PC stays awake, and your OLED monitor does not light an empty room |
+| [You connect from somewhere else](https://blackcurtain.pages.dev/guides/black-screen-while-remote/) with Parsec, Sunlogin or another app | You see everything, and nobody at home reads along |
 
 > **Not released yet.** It is coming to the Microsoft Store.
 >
@@ -91,14 +97,14 @@ The interface has no words, only icons, so it is the same in every language. A b
 ## Good to know
 
 - **It is not a lock.** Anyone at the PC can bring the picture back. Press Win + L to lock Windows.
-- **The monitor stays on.** Black OLED pixels give no light, but a black picture is not standby. Many OLED monitors run their pixel refresh in standby, so let yours sleep regularly. An LCD still has its backlight on.
+- **Black is not off.** Black OLED pixels give no light and use less power, but the monitor is not in standby, which uses less still. Many OLED monitors run their pixel refresh in standby, so let yours sleep regularly. An LCD still has its backlight on.
 - **Clicks are held back** while the screen is black, so that you cannot click something you do not see. The keyboard is not held back.
-- **Goes black by itself** only if you turn it on. It waits while the PC is locked, while a video keeps the display on, and while a program fills the whole screen.
+- **Goes black by itself** only if you turn it on. It waits while the PC is locked, while a video keeps the display on, and while a program fills the whole screen. Clicks from an AI agent or from remote count as activity, and a black screen that came by itself does not keep the PC awake. For long jobs, press the shortcut.
 - **It sends nothing.** No network connections, no account, no ads, no telemetry. See the [privacy policy](PRIVACY.md).
 
-### Remote viewers
+### AI agents, remote desktop and recordings
 
-There is nothing to set up for software that captures the screen. Windows leaves the black window out of the capture. Tested with Parsec. Other programs should work the same way.
+There is nothing to set up for software that captures the screen. Windows leaves the black window out of the capture. Tested with the three capture functions of Windows (desktop duplication, Windows graphics capture, GDI) and with Parsec. Single AI apps and other remote programs should work the same way but have not been tested one by one.
 
 ### Monitor and capture card with the same picture
 

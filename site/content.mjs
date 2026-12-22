@@ -3,14 +3,14 @@
 export const SITE = {
   origin: "https://blackcurtain.pages.dev",
   name: "BlackCurtain",
-  tagline: "Black out your monitors while the PC keeps working",
+  tagline: "Your monitor goes black. Your AI still sees the screen.",
   updated: "2026-12-22",
   published: "2026-12-22",
 
   // One sentence that the pages, the search snippet and llms.txt all share.
   boilerplate:
-    "BlackCurtain is a small Windows app that turns your monitors black while the PC keeps running, " +
-    "so that remote desktop apps, streams and capture cards still get the normal picture.",
+    "BlackCurtain is a small Windows app that turns your monitors black while the PC keeps working, " +
+    "so that AI agents, remote desktop apps, recordings and capture cards still get the normal picture.",
 
   store: "", // the Microsoft Store address; while it is empty the site says "Coming to the Microsoft Store"
   github: "https://github.com/Gaojikuaileren/BlackCurtain",
@@ -89,7 +89,7 @@ Double-click, press <kbd>Ctrl</kbd> + <kbd>Space</kbd>, or press the shortcut ag
 
 ## Things to know
 
-- The PC keeps running normally. Downloads, renders, games and remote sessions carry on.
+- The PC keeps running normally. AI agents, builds, renders, downloads and remote sessions carry on.
 - While the monitors are black, clicks and the wheel of the PC's own mouse are held back, so that you cannot click something you do not see. The keyboard is not held back: what you type still goes to the open program.
 - It is not a lock. Anyone at the PC can bring the picture back. Press <kbd>Win</kbd> + <kbd>L</kbd> if you want to lock the PC.
 - To have the shortcut ready after every restart, turn on ![Run at sign-in](/icons/rocket.png) in the panel.
@@ -139,32 +139,32 @@ If some monitors stay on, <kbd>Ctrl</kbd> + <kbd>Space</kbd> is left alone so th
 `,
   },
   {
-    slug: "remote-viewing", title: "Remote desktop, streaming and screen capture", nav: "Remote and streaming",
-    description: "Why remote desktop apps and screen capture still see the normal picture while the monitors are black, and how remote clicks are told apart from local ones.",
+    slug: "remote-viewing", title: "AI agents, remote desktop and screen capture", nav: "AI, remote, capture",
+    description: "Why AI agents, remote desktop apps and recordings still see the normal picture while the monitors are black, and how their clicks are told apart from yours.",
     body: `
 :::key
-Remote viewers see and control the PC as usual. Only the monitors are black. There is nothing to set up for software that captures the screen.
+AI agents and remote viewers see and control the PC as usual. Only the monitors are black. There is nothing to set up for software that captures the screen.
 :::
 
 BlackCurtain covers each monitor with a black window that Windows leaves out of every screen capture. Windows calls this [WDA_EXCLUDEFROMCAPTURE](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowdisplayaffinity), and it exists since Windows 10 version 2004. The people at the PC see black. A program that captures the screen gets the picture underneath.
 
-BlackCurtain has been tested with Parsec. Other programs that capture the screen in software should behave the same way, because the black window is left out by Windows and not by the program. If one of them shows black, please [report it](https://github.com/Gaojikuaileren/BlackCurtain/issues).
+This has been checked with the three functions that Windows offers for screen captures (desktop duplication, Windows graphics capture and GDI) and with Parsec. Other programs that capture the screen in software should behave the same way, because the black window is left out by Windows and not by the program. If one of them shows black, please [report it](https://github.com/Gaojikuaileren/BlackCurtain/issues).
 
-## Remote clicks
+## Clicks from an agent or from remote
 
-Clicks from a remote viewer go through to the programs, and they do not end the black screen by accident. BlackCurtain does not look at names of programs. It looks at where the input comes from:
+Clicks from an AI agent or a remote viewer go through to the programs, and they do not end the black screen by accident. BlackCurtain does not look at names of programs. It looks at where the input comes from:
 
-| Remote control through | What you need to do |
+| The clicks come from | What you need to do |
 |---|---|
-| Software that sends the clicks itself | Nothing |
+| An AI agent or a remote app that sends the clicks itself | Nothing |
 | Software with a virtual mouse or keyboard | Nothing. The device that moved last counts, so touching the real mouse switches back |
 | A real USB device, such as a network KVM | Add the device to the [settings file](/docs/settings-file/) |
 
 To bring the picture back from remote, press the shortcut or hold <kbd>Esc</kbd> for three seconds.
 
-## The mark for remote viewers
+## The mark in the picture
 
-A small ![The monitors are black](/icons/off.png) at the top of the remote picture says that the monitors are black. People at the PC cannot see it. You can turn it off with ![Mark for remote viewers](/icons/badge.png) in the panel.
+A small ![The monitors are black](/icons/off.png) at the top of the remote picture says that the monitors are black. It is also in the screenshots of an AI agent. People at the PC cannot see it. You can turn it off with ![Mark for remote viewers](/icons/badge.png) in the panel.
 
 ## Microsoft Remote Desktop
 
@@ -216,13 +216,16 @@ BlackCurtain does not go black by itself while
 
 - the PC is locked,
 - a program keeps the display on, as most video players do while a video plays,
-- a program fills the whole screen, for example a game or a remote desktop window.
+- a program fills the whole screen, for example a game or a remote desktop window,
+- an AI agent or a remote viewer uses the mouse or keyboard. Windows counts that as activity, and the minutes start again.
+
+If an agent is about to work for hours, press the shortcut yourself.
 
 ## Coming back
 
 Only the mouse and keyboard at the PC bring the picture back from an automatic black screen. Someone who works on the PC from remote does not light up your room.
 
-An automatic black screen does not keep the PC awake. If Windows is set to sleep after a while, it still does.
+An automatic black screen does not keep the PC awake. If Windows is set to sleep after a while, it still does. For a [job that has to run all night](/guides/overnight-oled/), use the button or the shortcut.
 `,
   },
   {
@@ -275,7 +278,7 @@ You find the VID and PID of a device in Device Manager: open its properties, cho
     description: "BlackCurtain is not a lock, not a monitor power switch and not a cure for burn-in. An honest list of its limits.",
     body: `
 - **It is not a lock.** Anyone at the PC can bring the picture back with a double-click. Lock Windows if you need protection.
-- **It does not switch the monitor off.** The monitor stays on and shows black. An OLED panel gives no light then, but an LCD still has its backlight on. The exception is a monitor that is [duplicated with a capture card](/docs/capture-card/).
+- **It does not switch the monitor off.** The monitor stays on and shows black. An OLED panel gives no light then, but its electronics keep using power. An LCD still has its backlight on. The exception is a monitor that is [duplicated with a capture card](/docs/capture-card/).
 - **It does not replace the care functions of an OLED monitor.** Many OLED monitors run their pixel refresh in standby. A monitor that shows black is not in standby, so let it sleep regularly. More in the guide on [black screens and burn-in](/guides/oled-black-screen/).
 - **It does not repair burn-in** that is already there.
 - **It does not hide anything from people with access to the PC.** It only stops the monitors from showing the picture.
@@ -285,7 +288,8 @@ You find the VID and PID of a device in Device Manager: open its properties, cho
 ## Not tested yet
 
 - Disconnecting a monitor on AMD and Intel graphics
-- Remote programs other than Parsec
+- Single AI apps. Only the capture functions of Windows that such apps use have been tested
+- Remote programs other than Parsec, for example Sunlogin
 - Windows on ARM
 `,
   },
@@ -293,22 +297,112 @@ You find the VID and PID of a device in Device Manager: open its properties, cho
 
 export const GUIDES = [
   {
+    slug: "ai-agent-black-screen",
+    title: "Let an AI agent use your PC while the monitor is black",
+    description: "An AI agent that works with screenshots and clicks needs an unlocked desktop. How to keep the monitor dark for those hours without getting in its way.",
+    body: `
+:::key
+Do not lock the PC. Cover the monitor with a black window that Windows leaves out of screen captures. The agent still gets normal screenshots, its clicks still arrive, and the monitor is black. BlackCurtain does this with one shortcut.
+:::
+
+An agent that uses your desktop looks at screenshots, moves the mouse and types. A large task can take hours. You do not have to watch all of it, but the desktop has to stay open for that time, and the monitor shows it to an empty room.
+
+## Why the usual ways get in the way
+
+The makers of these agents ask for a desktop that is awake and unlocked. OpenAI writes that for Windows tasks that go on while you step away, you should [keep the device unlocked](https://learn.chatgpt.com/docs/computer-use). Anthropic writes that for Claude [your desktop must be active](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork) and the computer awake.
+
+| Way | Monitor | Can the agent go on? | Watch out for |
+|---|---|---|---|
+| Leave everything on | Lit for hours | Yes | An OLED monitor wears, and anyone in the room can read along |
+| Lock Windows | Lock screen | No | The agent cannot reach the desktop |
+| Let Windows switch the display off | Standby at first | Not reliably | Windows counts the agent's clicks as activity, so the display stays on or wakes up again |
+| Press the monitor's power button | Off | Often | Many monitors disappear from Windows when they are off. Windows then moves windows around, which can confuse the agent |
+| Run the agent in a virtual machine | Whatever you like | Yes | It works in the virtual machine and not on your own desktop with your programs |
+| BlackCurtain | Black | Yes | It is not a lock, and the monitor stays on |
+
+## With BlackCurtain
+
+1. Give the agent its task.
+2. Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd>. The monitors go black, and the PC stays awake.
+3. Leave. When you are back, double-click, and you see where the agent is.
+
+Your own mouse clicks are held back while the monitors are black, so you cannot click into the agent's work by accident. The agent's clicks are not held back.
+
+## Good to know
+
+- **Start it yourself.** The [automatic mode](/docs/automatic/) waits for a few minutes without input, and the agent's clicks and typing count as input.
+- **Leave ![Keep awake while black](/icons/cup.png) on,** so that Windows does not go to sleep in the middle of a task. It is on by default and does nothing on battery.
+- **The agent sees a small mark** at the top of the picture. If it covers something that the agent needs, turn it off with ![Mark for remote viewers](/icons/badge.png).
+- **The PC is unlocked.** Anyone who sits down at it can bring the picture back. Use this in a place where that is fine.
+- **Not every agent needs it.** One that works only in a terminal or in a browser without a window does not need the picture. Then let Windows switch the display off.
+
+## What has been tested
+
+The three functions that Windows offers for screen captures (desktop duplication, Windows graphics capture and GDI) returned the same picture with and without the black screen, and clicks sent by a program arrived. Single AI apps have not been tested one by one yet. If one of them sees black, please [report it](https://github.com/Gaojikuaileren/BlackCurtain/issues).
+`,
+  },
+  {
+    slug: "overnight-oled",
+    title: "Run a project overnight without leaving an OLED monitor lit",
+    description: "Builds, renders and long tests run until morning, and the monitor does not have to. When a black screen is right, when standby is better, and what each one uses.",
+    body: `
+:::key
+Press one shortcut before you go to bed. The monitors are black, the PC stays awake and the job goes on. If nothing has to see the screen during the night, standby saves more power. If a test, an agent or a remote session does, use the black screen.
+:::
+
+You start a build, a render, a training run or a long test in the evening. The PC has to work until morning. The monitor would show the same windows for eight hours, which is what wears an OLED panel: the same bright shapes in the same place.
+
+## Which one for tonight?
+
+| Your night | Best choice |
+|---|---|
+| The job runs in the background, and nothing looks at the screen | Let Windows switch the display off after a few minutes, but not the PC |
+| Tests click through a program or compare screenshots | Black screen |
+| An [AI agent](/guides/ai-agent-black-screen/) works on the desktop | Black screen |
+| You want to check from bed with your phone or laptop | Black screen. The [remote picture](/guides/black-screen-while-remote/) stays normal |
+| A capture card records | Black screen. The [monitor is disconnected](/docs/capture-card/) for that time |
+| Your windows are in a mess every time the monitor was off | Black screen. The monitor stays connected, so Windows does not move them |
+
+## What it saves
+
+A black OLED pixel gives no light, so it does not wear and needs almost no power. The electronics of the monitor keep running. Hardware Busters [measured a 27-inch QD-OLED monitor](https://hwbusters.com/monitors/asrock-taichi-tco27qxa-500hz-qd-oled-monitor-review/7/) like this:
+
+| Picture | Power |
+|---|---|
+| All white, at 200 cd/m² | 65 W |
+| Half grey, at 200 cd/m² | 37 W |
+| All black | 28 W |
+| Standby | Less than 1 W |
+
+So black saves part of the power, and standby saves nearly all of it. Your monitor will have other numbers. An LCD keeps its backlight on, so there a black picture saves hardly anything.
+
+## The evening routine
+
+1. Start the job.
+2. Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd>. The black screen keeps the PC awake as long as ![Keep awake while black](/icons/cup.png) is on, which it is by default. A laptop has to be plugged in.
+3. In the morning, double-click.
+4. Let the monitor go to standby at some point during the day. Many OLED monitors run their [pixel refresh](/guides/oled-black-screen/) only then.
+
+Use the shortcut for this and not the [automatic mode](/docs/automatic/). A black screen that came by itself does not keep the PC awake.
+`,
+  },
+  {
     slug: "black-screen-while-remote",
     title: "How to keep your monitor black while you use the PC from remote",
     description: "Four ways to stop your monitor from showing what you do in a remote session, what each one breaks, and which one fits.",
     body: `
 :::key
-Switching the monitor off by its power button works for some setups, but it can take the display away from the remote program. A black window that Windows leaves out of screen captures avoids that: the monitor is black, and the remote picture stays as it is. BlackCurtain does this.
+Switching the monitor off by its power button works for some setups, but it can take the display away from the remote program. A black window that Windows leaves out of screen captures avoids that: the monitor is black, and the remote picture stays as it is. BlackCurtain does this, whichever remote desktop app you use.
 :::
 
-When you connect to your own PC with a tool like Parsec, the monitor at home usually shows everything you do. That is unwanted if other people are in the room, and it is wasted light and wear if nobody is.
+When you connect to your own PC with an app like Parsec or Sunlogin (向日葵), the monitor at home usually shows everything you do. That is unwanted if other people are in the room, and it is wasted light and wear if nobody is.
 
 ## The options
 
 | Way | Monitor at home | Remote picture | Watch out for |
 |---|---|---|---|
 | Press the monitor's power button | Off | Often fine | Many monitors disappear from Windows when they are off. Windows then moves windows around, and with a single monitor the remote program may have nothing left to show |
-| Privacy mode of the remote tool | Off or blank | Fine | Not every tool or plan has it. Parsec has a [Privacy Mode](https://support.parsec.app/hc/en-us/articles/32361381211284-Privacy-Mode) for Teams and Warp customers. On Windows it needs a virtual display |
+| Privacy mode of the remote app | Off or blank | Fine | It differs from app to app. Parsec has a [Privacy Mode](https://support.parsec.app/hc/en-us/articles/32361381211284-Privacy-Mode) for Teams and Warp customers, which needs a virtual display on Windows. Sunlogin has a [privacy screen](https://service.oray.com/question/6011.html) that can be all black |
 | Microsoft Remote Desktop | Lock screen | Fine | Windows Home cannot be the PC you connect to |
 | A black window that is left out of captures | Black | Fine | The monitor stays on. It is not a lock |
 
@@ -319,7 +413,13 @@ When you connect to your own PC with a tool like Parsec, the monitor at home usu
 3. Work as usual. A small mark at the top of the remote picture tells you that the monitors are black.
 4. When you are done, press the same keys again, or hold <kbd>Esc</kbd> for three seconds.
 
-If you forget step 2, the [automatic mode](/docs/automatic/) can do it after a few minutes without mouse or keyboard input at the PC.
+The black screen does not belong to a session. It stays when you disconnect, when you change to another app, and when an [AI agent](/guides/ai-agent-black-screen/) carries on after you.
+
+If you forget step 2, the [automatic mode](/docs/automatic/) can do it later. It waits for some minutes without any input, and what you do from remote counts as input.
+
+## Does it work with my app?
+
+It has been tested with Parsec. Other apps that capture the screen in software, such as Sunlogin, should behave the same way, because Windows leaves the black window out and the app does not have to do anything. If yours shows black, please [report it](https://github.com/Gaojikuaileren/BlackCurtain/issues).
 
 ## Is this private?
 
@@ -349,23 +449,23 @@ A monitor that shows a black window still receives a picture. It does not go to 
 
 ## A sensible routine
 
-- **Away for a few minutes, but something must stay visible to others:** use a black screen.
+- **An AI agent, a remote session or a recording needs the picture:** use a black screen.
 - **Done for the day:** let the monitor go to standby and leave it connected to power, so that it can run its refresh.
 - **All the time:** hide the taskbar automatically, use a dark theme and avoid full brightness for things that never move.
 
-BlackCurtain covers the first case. It is made for the time when the PC has to keep showing a picture to someone else, such as a remote session or a capture card, and the monitor does not. If nobody needs the picture, simply let Windows switch the monitor off.
+BlackCurtain covers the first case. It is made for the time when something else still needs the picture, such as an AI agent, a remote session or a capture card, and you do not. If nobody needs the picture, simply let Windows switch the monitor off.
 `,
   },
   {
     slug: "black-screen-or-monitor-off",
     title: "Black screen, screensaver, sleep or monitor off: which one?",
-    description: "What each way of darkening a Windows PC does to the monitor, running programs, remote sessions and capture cards, in one table.",
+    description: "What each way of darkening a Windows PC does to the monitor, running programs, AI screenshots, remote sessions and capture cards, in one table.",
     body: `
 :::key
-If nobody needs the picture, let Windows switch the monitor off. If a remote session, a stream or a recording still needs it, use a black screen that is left out of the capture.
+If nothing needs the picture, let Windows switch the monitor off. If an AI agent, a remote session or a recording still needs it, use a black screen that is left out of the capture.
 :::
 
-| | Monitor | Programs keep running | Remote programs and screen capture | Capture card on the same picture |
+| | Monitor | Programs keep running | AI screenshots, remote apps, recordings | Capture card on the same picture |
 |---|---|---|---|---|
 | **Sleep** | Standby | No | Stop | No picture |
 | **Windows switches the display off** | Standby | Yes | May stop until something wakes the display | No picture |
@@ -376,6 +476,8 @@ If nobody needs the picture, let Windows switch the monitor off. If a remote ses
 
 ## In practice
 
+- **An AI agent uses your desktop:** see [how to let it work while the monitor is black](/guides/ai-agent-black-screen/).
+- **A job runs overnight:** see [overnight without a lit monitor](/guides/overnight-oled/).
 - **You leave the PC and nothing has to be seen:** set a short time for switching off the display in the Windows power settings.
 - **You work from remote:** see [how to keep the monitor black while you use the PC from remote](/guides/black-screen-while-remote/).
 - **You have an OLED monitor:** see [whether a black screen protects it](/guides/oled-black-screen/). Short answer: yes, but it still needs standby from time to time.
@@ -386,15 +488,23 @@ If nobody needs the picture, let Windows switch the monitor off. If a remote ses
 
 export const FAQ = [
   ["The basics", [
-    ["what-is-it", "What is BlackCurtain?", `BlackCurtain is a small Windows app that turns your monitors black while the PC keeps running. Remote desktop apps, streams and capture cards still get the normal picture. It is made for people who use their PC from another place, and for owners of OLED monitors who do not want them lit while nobody is looking.`],
-    ["difference-monitor-off", "Why not just switch the monitor off?", `Often you can, and then you do not need BlackCurtain. It helps when the picture is still needed somewhere else. Many monitors vanish from Windows when they are switched off, windows jump to other screens, and a remote session can lose its picture. With BlackCurtain the monitor stays connected and is simply black. There is a [comparison of all the ways](/guides/black-screen-or-monitor-off/).`],
+    ["what-is-it", "What is BlackCurtain?", `BlackCurtain is a small Windows app that turns your monitors black while the PC keeps running. AI agents, remote desktop apps, recordings and capture cards still get the normal picture. It is made for people who let an AI agent work on their PC for hours, who run projects overnight, or who use their PC from another place, and who do not want the monitor lit for that.`],
+    ["difference-monitor-off", "Why not just switch the monitor off?", `Often you can, and then you do not need BlackCurtain. It helps when something still needs the picture: an AI agent, a remote session, a recording. Many monitors vanish from Windows when they are switched off, windows jump to other screens, and an agent or a remote session can lose its picture. With BlackCurtain the monitor stays connected and is simply black. There is a [comparison of all the ways](/guides/black-screen-or-monitor-off/).`],
     ["languages", "Which languages does it support?", `All of them, because the interface has no words. It uses icons, the monitor names that Windows reports, and the key names of your keyboard. The [icon reference](/docs/icons/) explains each icon in English. Screen readers get English names for the buttons.`],
     ["requirements", "Which versions of Windows does it need?", `Windows 10 version 2004 or newer, or Windows 11, on a 64-bit Intel or AMD PC. Older versions of Windows cannot leave a window out of screen captures, so remote viewers would only see black.`],
     ["where-to-get", "Where can I get it?", `It is coming to the Microsoft Store. It is not available yet. The [project on GitHub](https://github.com/Gaojikuaileren/BlackCurtain) will have the news.`],
   ]],
+  ["AI agents and overnight jobs", [
+    ["ai-screenshots", "Can an AI agent still take screenshots while the screen is black?", `Yes. An agent that takes screenshots through Windows gets the normal picture, because Windows leaves the black window out of every screen capture. Its clicks and typing reach the programs as usual. The only addition is a small mark at the top of the picture, and you can turn it off. See [AI agents and a black monitor](/guides/ai-agent-black-screen/).`],
+    ["ai-lock", "Why not just lock the PC while the AI works?", `Because an agent that uses your desktop needs it unlocked. OpenAI, for example, [tells Windows users](https://learn.chatgpt.com/docs/computer-use) to keep the device unlocked for tasks that go on while they are away. BlackCurtain leaves the desktop unlocked and only takes the picture off the monitor. It does not protect the PC from someone who sits down at it.`],
+    ["ai-which", "Which AI tools does it work with?", `It should work with every tool that captures the screen through Windows. All three functions that Windows offers for this have been tested and return the normal picture. The AI apps themselves have not been tested one by one yet. If one of them sees black, please [report it](https://github.com/Gaojikuaileren/BlackCurtain/issues).`],
+    ["awake", "Does the PC stay awake all night?", `Yes, if you start the black screen with the button or the shortcut and leave the cup icon on, which is the default. A laptop has to be plugged in. If the screen went black by itself after some minutes, Windows still goes to sleep as you set it.`],
+    ["power", "Does a black screen save electricity?", `On an OLED monitor it saves some, on an LCD hardly any. One [measured QD-OLED monitor](https://hwbusters.com/monitors/asrock-taichi-tco27qxa-500hz-qd-oled-monitor-review/7/) used 65 W for a white picture, 28 W for a black one and less than 1 W in standby. If nothing has to see the screen, standby is the better choice. More in [running a project overnight](/guides/overnight-oled/).`],
+  ]],
   ["Remote and recording", [
     ["remote-see", "Can remote viewers still see my screen while it is black?", `Yes. The black window is left out of screen captures by Windows itself, so the remote picture stays normal. They also see a small mark that tells them the monitors are black. You can turn the mark off.`],
     ["parsec", "Does it work with Parsec?", `Yes, it has been tested with Parsec. You see and control the PC as usual while its monitors are black.`],
+    ["sunlogin", "Does it work with Sunlogin (向日葵)?", `It should, because Sunlogin captures the screen in software, but it has not been tested yet. Sunlogin also has its own [privacy screen](https://service.oray.com/question/6011.html), which can be all black during a session. BlackCurtain does not depend on a session: the monitor is black before you connect and stays black after you disconnect.`],
     ["other-remote", "Does it work with other remote desktop apps, OBS or Discord?", `It should work with every program that captures the screen in software, because Windows leaves the black window out and the program does not have to do anything. So far only Parsec has been tested. If another program shows black, please [report it](https://github.com/Gaojikuaileren/BlackCurtain/issues).`],
     ["remote-end", "How do I end the black screen from remote?", `Press your shortcut, which is Ctrl + Alt + Shift + B unless you changed it, or hold Esc for three seconds. Normal clicks and typing from remote do not end it.`],
     ["capture-card", "Will my capture card record a black picture?", `No, if the capture card is marked with the camera icon in the panel. If your monitor and the card show the same picture ("Duplicate"), BlackCurtain disconnects the monitor for that time instead of covering it. See [capture cards](/docs/capture-card/).`],
@@ -402,7 +512,7 @@ export const FAQ = [
   ["OLED monitors", [
     ["burn-in", "Does it prevent burn-in?", `It reduces the hours in which the pixels are lit, and those hours are what causes burn-in. It cannot repair burn-in, and it does not replace the monitor's own pixel refresh, which often runs in standby only. See [black screens and burn-in](/guides/oled-black-screen/).`],
     ["really-off", "Are the pixels really off?", `On an OLED, yes. The window is pure black, and a black OLED pixel gives no light. After the first three seconds nothing else is drawn on the monitor. On an LCD the backlight stays on.`],
-    ["lcd", "Does it make sense without an OLED?", `Yes, if you want the monitor to be dark while you work from remote or while the PC does something overnight. An LCD still glows a little, because its backlight stays on.`],
+    ["lcd", "Does it make sense without an OLED?", `Yes, if you want the monitor to be dark while you work from remote or while an agent works on the PC. An LCD still glows a little, because its backlight stays on.`],
   ]],
   ["Safety and privacy", [
     ["stuck", "What if the black screen does not go away?", `Hold Esc. After three seconds the screen comes back. If BlackCurtain has stopped responding, it is forced to close after six seconds. BlackCurtain does not go black at all if it cannot set up these ways back first. More under [bring the screen back](/docs/bring-the-screen-back/).`],

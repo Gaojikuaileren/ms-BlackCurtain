@@ -63,6 +63,7 @@ a.btn.ghost:hover{background:var(--panel-hi)}
 .card:hover{background:var(--panel-hi)}
 .card h3{color:var(--text);margin:18px 0 8px}
 .card span{color:var(--link);margin-top:auto;padding-top:16px;font-size:16px}
+section>h2+.lede{margin-top:14px;max-width:62ch}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:32px 64px;align-items:center}
 .split>img{justify-self:center;border-radius:12px}
 .split.flip>div{order:2}

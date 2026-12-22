@@ -1,12 +1,14 @@
 # BlackCurtain
 
-> BlackCurtain is a small Windows app that turns your monitors black while the PC keeps running, so that remote desktop apps, streams and capture cards still get the normal picture.
+> BlackCurtain is a small Windows app that turns your monitors black while the PC keeps working, so that AI agents, remote desktop apps, recordings and capture cards still get the normal picture.
 
 - Needs Windows 10 (version 2004 or newer) or Windows 11, on x64.
 - Status: not released yet. It is coming to the Microsoft Store.
+- Made for three situations: an AI agent uses the PC for hours through screenshots and clicks; a build, render or test runs overnight; somebody uses the PC through a remote desktop app.
 - How it works: each monitor is covered by a black window that Windows leaves out of screen captures. A monitor that shares its picture with a capture card is disconnected for that time instead.
-- Tested with Parsec and with NVIDIA graphics. Other remote programs should work but are not tested yet.
-- It is not a lock, and it does not replace the pixel refresh of an OLED monitor.
+- Tested with the screen capture functions of Windows (desktop duplication, Windows graphics capture, GDI), with Parsec, a capture card and NVIDIA graphics. Single AI apps and other remote programs should work but are not tested one by one yet.
+- For jobs that must run all night, start the black screen with the button or shortcut. It then keeps the PC awake (not on battery). The automatic mode does not.
+- It is not a lock: the desktop stays unlocked. It does not replace the pixel refresh of an OLED monitor, and a black OLED monitor still uses more power than one in standby.
 - No network connections, no telemetry, no accounts, no ads.
 - Made by Shipeng Ouyang (GaojiKuaileren). Source of these facts: https://blackcurtain.pages.dev/. All pages in one file: https://blackcurtain.pages.dev/llms-full.txt
 
@@ -15,7 +17,7 @@
 - [Getting started](https://blackcurtain.pages.dev/docs/getting-started/index.md): How to turn your monitors black with BlackCurtain, what happens in the first three seconds, and how to get the picture back.
 - [Icon reference](https://blackcurtain.pages.dev/docs/icons/index.md): Every icon in BlackCurtain and what it does: the tray panel, the monitor choices, the hint on a black monitor and the mark for remote viewers.
 - [Bring the screen back](https://blackcurtain.pages.dev/docs/bring-the-screen-back/index.md): Every way to leave the black screen: double-click, Ctrl + Space, the shortcut, holding Esc, and what to do if a monitor stays dark.
-- [Remote desktop, streaming and screen capture](https://blackcurtain.pages.dev/docs/remote-viewing/index.md): Why remote desktop apps and screen capture still see the normal picture while the monitors are black, and how remote clicks are told apart from local ones.
+- [AI agents, remote desktop and screen capture](https://blackcurtain.pages.dev/docs/remote-viewing/index.md): Why AI agents, remote desktop apps and recordings still see the normal picture while the monitors are black, and how their clicks are told apart from yours.
 - [Monitor and capture card with the same picture](https://blackcurtain.pages.dev/docs/capture-card/index.md): When a monitor is duplicated with a capture card, a black window would be recorded too. BlackCurtain disconnects the monitor for that time instead.
 - [Go black when nobody is there](https://blackcurtain.pages.dev/docs/automatic/index.md): Let BlackCurtain turn the monitors black after a few minutes without mouse or keyboard input, and see when it deliberately waits.
 - [Settings file, commands and error numbers](https://blackcurtain.pages.dev/docs/settings-file/index.md): Where BlackCurtain keeps its settings, the options that are not in the panel, the command line, and what the error numbers mean.
@@ -23,13 +25,15 @@
 
 ## Guides
 
+- [Let an AI agent use your PC while the monitor is black](https://blackcurtain.pages.dev/guides/ai-agent-black-screen/index.md): An AI agent that works with screenshots and clicks needs an unlocked desktop. How to keep the monitor dark for those hours without getting in its way.
+- [Run a project overnight without leaving an OLED monitor lit](https://blackcurtain.pages.dev/guides/overnight-oled/index.md): Builds, renders and long tests run until morning, and the monitor does not have to. When a black screen is right, when standby is better, and what each one uses.
 - [How to keep your monitor black while you use the PC from remote](https://blackcurtain.pages.dev/guides/black-screen-while-remote/index.md): Four ways to stop your monitor from showing what you do in a remote session, what each one breaks, and which one fits.
 - [Does a black screen protect an OLED monitor from burn-in?](https://blackcurtain.pages.dev/guides/oled-black-screen/index.md): Black OLED pixels give no light, so they do not wear while black. But a black picture is not standby, and standby is when many monitors run their pixel refresh.
-- [Black screen, screensaver, sleep or monitor off: which one?](https://blackcurtain.pages.dev/guides/black-screen-or-monitor-off/index.md): What each way of darkening a Windows PC does to the monitor, running programs, remote sessions and capture cards, in one table.
+- [Black screen, screensaver, sleep or monitor off: which one?](https://blackcurtain.pages.dev/guides/black-screen-or-monitor-off/index.md): What each way of darkening a Windows PC does to the monitor, running programs, AI screenshots, remote sessions and capture cards, in one table.
 
 ## Questions and policies
 
-- [Questions and answers](https://blackcurtain.pages.dev/faq/index.md): Short answers about BlackCurtain: remote desktop and Parsec, capture cards, OLED burn-in, languages, safety, privacy and requirements.
+- [Questions and answers](https://blackcurtain.pages.dev/faq/index.md): Short answers about BlackCurtain: AI agents and screenshots, overnight jobs, remote desktop, capture cards, power use, OLED burn-in, safety and privacy.
 - [Privacy policy](https://blackcurtain.pages.dev/privacy/index.md): BlackCurtain collects no data and makes no network connections. Its settings stay in one file on your PC.
 - [Support](https://blackcurtain.pages.dev/support/index.md): How to get help with BlackCurtain, what to include in a report, and who makes it.
 

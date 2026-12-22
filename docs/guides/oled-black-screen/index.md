@@ -18,8 +18,8 @@ A monitor that shows a black window still receives a picture. It does not go to 
 
 ## A sensible routine
 
-- **Away for a few minutes, but something must stay visible to others:** use a black screen.
+- **An AI agent, a remote session or a recording needs the picture:** use a black screen.
 - **Done for the day:** let the monitor go to standby and leave it connected to power, so that it can run its refresh.
 - **All the time:** hide the taskbar automatically, use a dark theme and avoid full brightness for things that never move.
 
-BlackCurtain covers the first case. It is made for the time when the PC has to keep showing a picture to someone else, such as a remote session or a capture card, and the monitor does not. If nobody needs the picture, simply let Windows switch the monitor off.
+BlackCurtain covers the first case. It is made for the time when something else still needs the picture, such as an AI agent, a remote session or a capture card, and you do not. If nobody needs the picture, simply let Windows switch the monitor off.

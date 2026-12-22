@@ -12,10 +12,13 @@ BlackCurtain does not go black by itself while
 
 - the PC is locked,
 - a program keeps the display on, as most video players do while a video plays,
-- a program fills the whole screen, for example a game or a remote desktop window.
+- a program fills the whole screen, for example a game or a remote desktop window,
+- an AI agent or a remote viewer uses the mouse or keyboard. Windows counts that as activity, and the minutes start again.
+
+If an agent is about to work for hours, press the shortcut yourself.
 
 ## Coming back
 
 Only the mouse and keyboard at the PC bring the picture back from an automatic black screen. Someone who works on the PC from remote does not light up your room.
 
-An automatic black screen does not keep the PC awake. If Windows is set to sleep after a while, it still does.
+An automatic black screen does not keep the PC awake. If Windows is set to sleep after a while, it still does. For a [job that has to run all night](https://blackcurtain.pages.dev/guides/overnight-oled/), use the button or the shortcut.
