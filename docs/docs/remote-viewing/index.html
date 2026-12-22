@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Remote desktop, streaming and screen capture · BlackCurtain</title>
+<meta name="description" content="Why remote desktop apps and screen capture still see the normal picture while the monitors are black, and how remote clicks are told apart from local ones." />
+<link rel="canonical" href="https://blackcurtain.pages.dev/docs/remote-viewing/" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="author" content="Shipeng Ouyang" />
+<meta name="theme-color" content="#000000" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="BlackCurtain" />
+<meta property="og:title" content="Remote desktop, streaming and screen capture" />
+<meta property="og:description" content="Why remote desktop apps and screen capture still see the normal picture while the monitors are black, and how remote clicks are told apart from local ones." />
+<meta property="og:url" content="https://blackcurtain.pages.dev/docs/remote-viewing/" />
+<meta property="og:image" content="https://blackcurtain.pages.dev/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="BlackCurtain: black out your monitors while the pc keeps working" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="alternate" type="text/markdown" href="/docs/remote-viewing/index.md" />
+<link rel="stylesheet" href="/site.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://blackcurtain.pages.dev/#organization","name":"GaojiKuaileren","url":"https://blackcurtain.pages.dev/","email":"freeketchup@icloud.com","logo":{"@type":"ImageObject","url":"https://blackcurtain.pages.dev/icon-512.png","width":512,"height":512},"founder":{"@type":"Person","name":"Shipeng Ouyang","url":"https://github.com/Gaojikuaileren"},"sameAs":["https://github.com/Gaojikuaileren/BlackCurtain"]},{"@type":"SoftwareApplication","@id":"https://blackcurtain.pages.dev/#software","name":"BlackCurtain","description":"BlackCurtain is a small Windows app that turns your monitors black while the PC keeps running, so that remote desktop apps, streams and capture cards still get the normal picture.","url":"https://blackcurtain.pages.dev/","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","processorRequirements":"x64","image":"https://blackcurtain.pages.dev/icon-512.png","screenshot":"https://blackcurtain.pages.dev/panel.png","softwareHelp":"https://blackcurtain.pages.dev/docs/","author":{"@type":"Person","name":"Shipeng Ouyang","url":"https://github.com/Gaojikuaileren"},"publisher":{"@id":"https://blackcurtain.pages.dev/#organization"},"featureList":["Turns monitors black while the PC keeps running","Remote desktop apps and screen captures keep the normal picture","Each monitor can go black, stay on, or be marked as a capture card","Goes black by itself when nobody uses the PC","Keyboard shortcut, double-click and an emergency exit","Interface without words, the same in every language","No network connections, no telemetry, no accounts"]},{"@type":"TechArticle","@id":"https://blackcurtain.pages.dev/docs/remote-viewing/#webpage","url":"https://blackcurtain.pages.dev/docs/remote-viewing/","name":"Remote desktop, streaming and screen capture","description":"Why remote desktop apps and screen capture still see the normal picture while the monitors are black, and how remote clicks are told apart from local ones.","inLanguage":"en","isPartOf":{"@id":"https://blackcurtain.pages.dev/#website"},"about":{"@id":"https://blackcurtain.pages.dev/#software"},"datePublished":"2026-12-22","dateModified":"2026-12-22","breadcrumb":{"@id":"https://blackcurtain.pages.dev/docs/remote-viewing/#breadcrumb"},"headline":"Remote desktop, streaming and screen capture","author":{"@id":"https://blackcurtain.pages.dev/#organization"}},{"@type":"BreadcrumbList","@id":"https://blackcurtain.pages.dev/docs/remote-viewing/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://blackcurtain.pages.dev/"},{"@type":"ListItem","position":2,"name":"Manual","item":"https://blackcurtain.pages.dev/docs/"},{"@type":"ListItem","position":3,"name":"Remote and streaming","item":"https://blackcurtain.pages.dev/docs/remote-viewing/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+  <a class="brand" href="/"><svg class="mark" aria-hidden="true" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="300" rx="66" fill="#000"/><g fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"><rect x="38" y="38" width="224" height="224" rx="40"/><path d="M150 38C154 130 188 176 262 186M150 38C146 130 112 176 38 186"/></g></svg><span>BlackCurtain</span></a>
+  <nav aria-label="Main"><a href="/docs/" aria-current="true">Manual</a><a href="/guides/">Guides</a><a href="/faq/">FAQ</a><a href="https://github.com/Gaojikuaileren/BlackCurtain" target="_blank" rel="noopener">GitHub</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap page with-side"><nav class="side" aria-label="Manual"><a href="/docs/getting-started/">Getting started</a><a href="/docs/icons/">Icon reference</a><a href="/docs/bring-the-screen-back/">Bring the screen back</a><a href="/docs/remote-viewing/" aria-current="page">Remote and streaming</a><a href="/docs/capture-card/">Capture cards</a><a href="/docs/automatic/">Automatic</a><a href="/docs/settings-file/">Settings and errors</a><a href="/docs/limits/">Limits</a></nav><article><p class="crumbs"><a href="/">Home</a> / <a href="/docs/">Manual</a> / <span>Remote and streaming</span></p><h1>Remote desktop, streaming and screen capture</h1><p class="lede">Why remote desktop apps and screen capture still see the normal picture while the monitors are black, and how remote clicks are told apart from local ones.</p><aside class="callout callout-key"><p class="callout-t">In short</p><p>Remote viewers see and control the PC as usual. Only the monitors are black. There is nothing to set up for software that captures the screen.</p></aside>
+<p>BlackCurtain covers each monitor with a black window that Windows leaves out of every screen capture. Windows calls this <a href="https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowdisplayaffinity" target="_blank" rel="noopener">WDA_EXCLUDEFROMCAPTURE</a>, and it exists since Windows 10 version 2004. The people at the PC see black. A program that captures the screen gets the picture underneath.</p>
+<p>BlackCurtain has been tested with Parsec. Other programs that capture the screen in software should behave the same way, because the black window is left out by Windows and not by the program. If one of them shows black, please <a href="https://github.com/Gaojikuaileren/BlackCurtain/issues" target="_blank" rel="noopener">report it</a>.</p>
+<h2 id="remote-clicks">Remote clicks<a class="hlink" href="#remote-clicks" aria-label="Link to this section">#</a></h2>
+<p>Clicks from a remote viewer go through to the programs, and they do not end the black screen by accident. BlackCurtain does not look at names of programs. It looks at where the input comes from:</p>
+<div class="table-wrap"><table><thead><tr><th>Remote control through</th><th>What you need to do</th></tr></thead><tbody><tr><td>Software that sends the clicks itself</td><td>Nothing</td></tr><tr><td>Software with a virtual mouse or keyboard</td><td>Nothing. The device that moved last counts, so touching the real mouse switches back</td></tr><tr><td>A real USB device, such as a network KVM</td><td>Add the device to the <a href="/docs/settings-file/">settings file</a></td></tr></tbody></table></div>
+<p>To bring the picture back from remote, press the shortcut or hold <kbd>Esc</kbd> for three seconds.</p>
+<h2 id="the-mark-for-remote-viewers">The mark for remote viewers<a class="hlink" href="#the-mark-for-remote-viewers" aria-label="Link to this section">#</a></h2>
+<p>A small <img class="ic" src="/icons/off.png" alt="The monitors are black" width="32" height="32" /> at the top of the remote picture says that the monitors are black. People at the PC cannot see it. You can turn it off with <img class="ic" src="/icons/badge.png" alt="Mark for remote viewers" width="32" height="32" /> in the panel.</p>
+<h2 id="microsoft-remote-desktop">Microsoft Remote Desktop<a class="hlink" href="#microsoft-remote-desktop" aria-label="Link to this section">#</a></h2>
+<p>The Remote Desktop built into Windows locks the PC you connect to, so its monitors already show the lock screen. You do not need BlackCurtain for that.</p></article></div>
+</main>
+<footer><div class="wrap">
+  <p>BlackCurtain is a small Windows app that turns your monitors black while the PC keeps running, so that remote desktop apps, streams and capture cards still get the normal picture.</p>
+  <nav aria-label="Footer"><a href="/docs/">Manual</a><a href="/guides/">Guides</a><a href="/faq/">FAQ</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a><a href="https://github.com/Gaojikuaileren/BlackCurtain" target="_blank" rel="noopener">GitHub</a><a href="/llms.txt">llms.txt</a></nav>
+  <p class="small">© 2026 GaojiKuaileren. Made by Shipeng Ouyang. Windows is a trademark of Microsoft. BlackCurtain is an independent product. Names of other products belong to their owners.</p>
+</div></footer>
+</body>
+</html>
