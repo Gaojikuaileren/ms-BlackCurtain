@@ -23,7 +23,7 @@ BlackCurtain has no text in its interface, so it is the same in every language. 
 | ![Goes black](https://blackcurtain.pages.dev/icons/moon.png) | **Goes black** | The normal choice for a monitor |
 | ![Stays on](https://blackcurtain.pages.dev/icons/sun.png) | **Stays on** | The monitor stays usable while the others are black |
 | ![Is a capture card](https://blackcurtain.pages.dev/icons/camera.png) | **Is a capture card** | For capture cards that Windows lists as a monitor. They always keep the picture |
-| ![May be disconnected](https://blackcurtain.pages.dev/icons/unplug.png) | **May be disconnected** | Only shown for a monitor that is duplicated with a capture card. On: Windows stops sending a picture to it while black. Off: the capture card records black too |
+| ![May be disconnected](https://blackcurtain.pages.dev/icons/unplug.png) | **May be disconnected** | Only shown for a monitor that is duplicated with a capture card. Off at first, and orange: the capture card records black too. On: Windows stops sending a picture to this monitor while black, and the card keeps the picture |
 | ![Built-in screen](https://blackcurtain.pages.dev/icons/laptop.png) | **Built-in screen** | Marks the screen of a laptop |
 
 ## Automatic and other options

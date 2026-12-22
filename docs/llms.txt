@@ -5,7 +5,7 @@
 - Needs Windows 10 (version 2004 or newer) or Windows 11, on x64.
 - Status: not released yet. It is coming to the Microsoft Store.
 - Made for three situations: an AI agent uses the PC for hours through screenshots and clicks; a build, render or test runs overnight; somebody uses the PC through a remote desktop app.
-- How it works: each monitor is covered by a black window that Windows leaves out of screen captures. A monitor that shares its picture with a capture card is disconnected for that time instead.
+- How it works: each monitor is covered by a black window that Windows leaves out of screen captures. A monitor that shares its picture with a capture card can be disconnected for that time instead.
 - Tested with the screen capture functions of Windows (desktop duplication, Windows graphics capture, GDI), with Parsec, a capture card and NVIDIA graphics. Single AI apps and other remote programs should work but are not tested one by one yet.
 - The PC stays awake while the monitors are black (not on battery). The optional automatic mode counts only input at the PC itself, so clicks from an AI agent or a remote viewer do not stop it from going black.
 - It is not a lock: the desktop stays unlocked. It does not replace the pixel refresh of an OLED monitor, and a black OLED monitor still uses more power than one in standby.
@@ -18,7 +18,7 @@
 - [Icon reference](https://blackcurtain.pages.dev/docs/icons/index.md): Every icon in BlackCurtain and what it does: the tray panel, the monitor choices, the hint on a black monitor and the mark for remote viewers.
 - [Bring the screen back](https://blackcurtain.pages.dev/docs/bring-the-screen-back/index.md): Every way to leave the black screen: double-click, Ctrl + Space, the shortcut, holding Esc, and what to do if a monitor stays dark.
 - [AI agents, remote desktop and screen capture](https://blackcurtain.pages.dev/docs/remote-viewing/index.md): Why AI agents, remote desktop apps and recordings still see the normal picture while the monitors are black, and how their clicks are told apart from yours.
-- [Monitor and capture card with the same picture](https://blackcurtain.pages.dev/docs/capture-card/index.md): When a monitor is duplicated with a capture card, a black window would be recorded too. BlackCurtain disconnects the monitor for that time instead.
+- [Monitor and capture card with the same picture](https://blackcurtain.pages.dev/docs/capture-card/index.md): When a monitor is duplicated with a capture card, a black window would be recorded too. BlackCurtain can disconnect the monitor for that time instead.
 - [Go black when nobody is there](https://blackcurtain.pages.dev/docs/automatic/index.md): Let BlackCurtain turn the monitors black when nobody has used the mouse or keyboard at the PC for a few minutes, even while an AI agent works on it.
 - [Settings file, commands and error numbers](https://blackcurtain.pages.dev/docs/settings-file/index.md): Where BlackCurtain keeps its settings, the options that are not in the panel, the command line, and what the error numbers mean.
 - [What BlackCurtain does not do](https://blackcurtain.pages.dev/docs/limits/index.md): BlackCurtain is not a lock, not a monitor power switch and not a cure for burn-in. An honest list of its limits.

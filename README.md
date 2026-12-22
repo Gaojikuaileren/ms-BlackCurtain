@@ -60,7 +60,7 @@ The interface has no words, only icons, so it is the same in every language. A b
 | ![Goes black](docs/icons/moon.png) | **Goes black** | The normal choice for a monitor |
 | ![Stays on](docs/icons/sun.png) | **Stays on** | The monitor stays usable while the others are black |
 | ![Is a capture card](docs/icons/camera.png) | **Is a capture card** | For capture cards that Windows lists as a monitor. They always keep the picture |
-| ![May be disconnected](docs/icons/unplug.png) | **May be disconnected** | Only shown for a monitor that is duplicated with a capture card. On: Windows stops sending a picture to it while black. Off: the capture card records black too |
+| ![May be disconnected](docs/icons/unplug.png) | **May be disconnected** | Only shown for a monitor that is duplicated with a capture card. Off at first, and orange: the capture card records black too. On: Windows stops sending a picture to this monitor while black, and the card keeps the picture |
 | ![Built-in screen](docs/icons/laptop.png) | **Built-in screen** | Marks the screen of a laptop |
 
 ### Automatic and other options
@@ -108,7 +108,7 @@ There is nothing to set up for software that captures the screen. Windows leaves
 
 ### Monitor and capture card with the same picture
 
-If your monitor and your capture card are set to "Duplicate", a black window would end up in the recording. Mark the card with the camera icon. BlackCurtain then disconnects the monitor while it is black, and reconnects it afterwards. Tested with NVIDIA graphics so far. [More about capture cards](https://blackcurtain.pages.dev/docs/capture-card/)
+If your monitor and your capture card are set to "Duplicate", a black window would end up in the recording. Mark the card with the camera icon and turn on the plug icon next to the monitor. BlackCurtain then disconnects the monitor while it is black, and reconnects it afterwards. Tested with NVIDIA graphics so far. [More about capture cards](https://blackcurtain.pages.dev/docs/capture-card/)
 
 ### If you see a number
 

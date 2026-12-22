@@ -11,7 +11,7 @@ If nothing needs the picture, let Windows switch the monitor off. If an AI agent
 | **Monitor's power button** | Off | Yes | Fine, or no picture if Windows loses the monitor | Usually fine |
 | **Screensaver** | Shows the screensaver | Yes | Show the screensaver too | Shows the screensaver |
 | **An ordinary black window or picture** | Black | Yes | Show black too | Black |
-| **BlackCurtain** | Black | Yes | Show the normal picture | Normal picture, because the [monitor is disconnected](https://blackcurtain.pages.dev/docs/capture-card/) for that time |
+| **BlackCurtain** | Black | Yes | Show the normal picture | Normal picture, if you let it [disconnect the monitor](https://blackcurtain.pages.dev/docs/capture-card/) for that time |
 
 ## In practice
 

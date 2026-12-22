@@ -214,7 +214,7 @@ pages.push({ path: "", title: "BlackCurtain: black monitors while AI and remote 
     <li><b>Screenshots by AI agents.</b> The agent gets the normal desktop in every screenshot.</li>
     <li><b>Programs that read the screen.</b> Text recognition and test tools that work from screenshots get the normal picture.</li>
     <li><b>Remote desktop, streams and recordings.</b> Viewers see everything, plus a small mark that says your monitors are black. You can turn the mark off.</li>
-    <li><b>Capture cards.</b> If a card shows the same picture as your monitor, the monitor is <a href="/docs/capture-card/">disconnected for that time</a>, and the card keeps its picture.</li>
+    <li><b>Capture cards.</b> If a card shows the same picture as your monitor, the monitor can be <a href="/docs/capture-card/">disconnected for that time</a>, and the card keeps its picture.</li>
     <li><b>Clicks and typing.</b> Input from an agent or a remote viewer reaches the programs and does not end the black screen by accident.</li>
   </ul>
 </section>
@@ -281,7 +281,7 @@ write("llms.txt", `# ${SITE.name}
 - Needs ${SITE.os}, on x64.
 - Status: ${SITE.store ? `available in the Microsoft Store: ${SITE.store}` : "not released yet. It is coming to the Microsoft Store."}
 - Made for three situations: an AI agent uses the PC for hours through screenshots and clicks; a build, render or test runs overnight; somebody uses the PC through a remote desktop app.
-- How it works: each monitor is covered by a black window that Windows leaves out of screen captures. A monitor that shares its picture with a capture card is disconnected for that time instead.
+- How it works: each monitor is covered by a black window that Windows leaves out of screen captures. A monitor that shares its picture with a capture card can be disconnected for that time instead.
 - Tested with the screen capture functions of Windows (desktop duplication, Windows graphics capture, GDI), with Parsec, a capture card and NVIDIA graphics. Single AI apps and other remote programs should work but are not tested one by one yet.
 - The PC stays awake while the monitors are black (not on battery). The optional automatic mode counts only input at the PC itself, so clicks from an AI agent or a remote viewer do not stop it from going black.
 - It is not a lock: the desktop stays unlocked. It does not replace the pixel refresh of an OLED monitor, and a black OLED monitor still uses more power than one in standby.

@@ -68,7 +68,7 @@ Press your shortcut, which is Ctrl + Alt + Shift + B unless you changed it, or h
 
 ### Will my capture card record a black picture?
 
-No, if the capture card is marked with the camera icon in the panel. If your monitor and the card show the same picture ("Duplicate"), BlackCurtain disconnects the monitor for that time instead of covering it. See [capture cards](https://blackcurtain.pages.dev/docs/capture-card/).
+No, if the capture card is marked with the camera icon in the panel. If your monitor and the card show the same picture ("Duplicate"), also turn on the plug icon next to the monitor. BlackCurtain then disconnects the monitor for that time instead of covering it. See [capture cards](https://blackcurtain.pages.dev/docs/capture-card/).
 
 ## OLED monitors
 

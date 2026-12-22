@@ -14,7 +14,7 @@ You start a build, a render, a training run or a long test in the evening. The P
 | Tests click through a program or compare screenshots | Black screen |
 | An [AI agent](https://blackcurtain.pages.dev/guides/ai-agent-black-screen/) works on the desktop | Black screen |
 | You want to check from bed with your phone or laptop | Black screen. The [remote picture](https://blackcurtain.pages.dev/guides/black-screen-while-remote/) stays normal |
-| A capture card records | Black screen. The [monitor is disconnected](https://blackcurtain.pages.dev/docs/capture-card/) for that time |
+| A capture card records | Black screen. The [monitor can be disconnected](https://blackcurtain.pages.dev/docs/capture-card/) for that time |
 | Your windows are in a mess every time the monitor was off | Black screen. The monitor stays connected, so Windows does not move them |
 
 ## What it saves

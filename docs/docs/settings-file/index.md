@@ -8,6 +8,8 @@ Changes in the panel are saved at once and used the next time the screen goes bl
 %LOCALAPPDATA%\BlackCurtain\settings.ini
 ```
 
+The Microsoft Store version has its own copy, which Windows removes when you uninstall BlackCurtain. Look for it in the folder that starts with `GaojiKuaileren.BlackCurtain` inside `%LOCALAPPDATA%\Packages`, under `LocalCache\Local\BlackCurtain`.
+
 ## Options that are not in the panel
 
 ```ini

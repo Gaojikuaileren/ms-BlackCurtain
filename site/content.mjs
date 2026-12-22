@@ -42,7 +42,7 @@ export const ICONS = [
     ["moon", "Goes black", "The normal choice for a monitor"],
     ["sun", "Stays on", "The monitor stays usable while the others are black"],
     ["camera", "Is a capture card", "For capture cards that Windows lists as a monitor. They always keep the picture"],
-    ["unplug", "May be disconnected", "Only shown for a monitor that is duplicated with a capture card. On: Windows stops sending a picture to it while black. Off: the capture card records black too"],
+    ["unplug", "May be disconnected", "Only shown for a monitor that is duplicated with a capture card. Off at first, and orange: the capture card records black too. On: Windows stops sending a picture to this monitor while black, and the card keeps the picture"],
     ["laptop", "Built-in screen", "Marks the screen of a laptop"],
   ]],
   ["Automatic and other options", [
@@ -173,19 +173,19 @@ The Remote Desktop built into Windows locks the PC you connect to, so its monito
   },
   {
     slug: "capture-card", title: "Monitor and capture card with the same picture", nav: "Capture cards",
-    description: "When a monitor is duplicated with a capture card, a black window would be recorded too. BlackCurtain disconnects the monitor for that time instead.",
+    description: "When a monitor is duplicated with a capture card, a black window would be recorded too. BlackCurtain can disconnect the monitor for that time instead.",
     body: `
 :::key
-If your monitor and your capture card are set to "Duplicate", BlackCurtain turns the monitor off instead of covering it. The capture card keeps its picture.
+If your monitor and your capture card are set to "Duplicate", BlackCurtain can turn the monitor off instead of covering it. The capture card then keeps its picture. You switch this on once.
 :::
 
-A capture card records exactly what the graphics card sends out. If a monitor shows the same picture, covering that picture with black would also turn the recording black. So BlackCurtain asks Windows to stop sending a picture to that monitor for a while, and leaves the capture card connected. The monitor says "no signal" or goes to standby. When you come back, it is connected again.
+A capture card records exactly what the graphics card sends out. If a monitor shows the same picture, covering that picture with black would also turn the recording black. So BlackCurtain can ask Windows to stop sending a picture to that monitor for a while, and leaves the capture card connected. The monitor says "no signal" or goes to standby. When you come back, it is connected again.
 
 ## Set it up
 
 1. Open the panel from the tray.
 2. Find the capture card in the list of monitors and press ![Is a capture card](/icons/camera.png). Cards with UGREEN in their name are recognised without this.
-3. The monitor that shares its picture now has an extra button, ![May be disconnected](/icons/unplug.png). Leave it on.
+3. The monitor that shares its picture now has an extra button, ![May be disconnected](/icons/unplug.png). Press it, so that its background turns blue. It is off at first, because it changes your display setup for a while.
 
 ## What to expect
 
@@ -197,7 +197,7 @@ A capture card records exactly what the graphics card sends out. If a monitor sh
 
 This has been tested with an NVIDIA graphics card. It uses standard Windows functions, so AMD and Intel should work too, but that has not been tested yet.
 
-If you would rather not have the monitor disconnected, set the capture card to "Extend" in the Windows display settings. The two then have separate pictures.
+If you would rather not have the monitor disconnected, leave the button off and set the capture card to "Extend" in the Windows display settings. The two then have separate pictures.
 `,
   },
   {
@@ -245,6 +245,8 @@ Changes in the panel are saved at once and used the next time the screen goes bl
 \`\`\`
 %LOCALAPPDATA%\\BlackCurtain\\settings.ini
 \`\`\`
+
+The Microsoft Store version has its own copy, which Windows removes when you uninstall BlackCurtain. Look for it in the folder that starts with \`GaojiKuaileren.BlackCurtain\` inside \`%LOCALAPPDATA%\\Packages\`, under \`LocalCache\\Local\\BlackCurtain\`.
 
 ## Options that are not in the panel
 
@@ -369,7 +371,7 @@ You start a build, a render, a training run or a long test in the evening. The P
 | Tests click through a program or compare screenshots | Black screen |
 | An [AI agent](/guides/ai-agent-black-screen/) works on the desktop | Black screen |
 | You want to check from bed with your phone or laptop | Black screen. The [remote picture](/guides/black-screen-while-remote/) stays normal |
-| A capture card records | Black screen. The [monitor is disconnected](/docs/capture-card/) for that time |
+| A capture card records | Black screen. The [monitor can be disconnected](/docs/capture-card/) for that time |
 | Your windows are in a mess every time the monitor was off | Black screen. The monitor stays connected, so Windows does not move them |
 
 ## What it saves
@@ -481,7 +483,7 @@ If nothing needs the picture, let Windows switch the monitor off. If an AI agent
 | **Monitor's power button** | Off | Yes | Fine, or no picture if Windows loses the monitor | Usually fine |
 | **Screensaver** | Shows the screensaver | Yes | Show the screensaver too | Shows the screensaver |
 | **An ordinary black window or picture** | Black | Yes | Show black too | Black |
-| **BlackCurtain** | Black | Yes | Show the normal picture | Normal picture, because the [monitor is disconnected](/docs/capture-card/) for that time |
+| **BlackCurtain** | Black | Yes | Show the normal picture | Normal picture, if you let it [disconnect the monitor](/docs/capture-card/) for that time |
 
 ## In practice
 
@@ -516,7 +518,7 @@ export const FAQ = [
     ["sunlogin", "Does it work with Sunlogin (向日葵)?", `It should, because Sunlogin captures the screen in software, but it has not been tested yet. Sunlogin also has its own [privacy screen](https://service.oray.com/question/6011.html), which can be all black during a session. BlackCurtain does not depend on a session: the monitor is black before you connect and stays black after you disconnect.`],
     ["other-remote", "Does it work with other remote desktop apps, OBS or Discord?", `It should work with every program that captures the screen in software, because Windows leaves the black window out and the program does not have to do anything. So far only Parsec has been tested. If another program shows black, please [report it](https://github.com/Gaojikuaileren/BlackCurtain/issues).`],
     ["remote-end", "How do I end the black screen from remote?", `Press your shortcut, which is Ctrl + Alt + Shift + B unless you changed it, or hold Esc for three seconds. Normal clicks and typing from remote do not end it.`],
-    ["capture-card", "Will my capture card record a black picture?", `No, if the capture card is marked with the camera icon in the panel. If your monitor and the card show the same picture ("Duplicate"), BlackCurtain disconnects the monitor for that time instead of covering it. See [capture cards](/docs/capture-card/).`],
+    ["capture-card", "Will my capture card record a black picture?", `No, if the capture card is marked with the camera icon in the panel. If your monitor and the card show the same picture ("Duplicate"), also turn on the plug icon next to the monitor. BlackCurtain then disconnects the monitor for that time instead of covering it. See [capture cards](/docs/capture-card/).`],
   ]],
   ["OLED monitors", [
     ["burn-in", "Does it prevent burn-in?", `It reduces the hours in which the pixels are lit, and those hours are what causes burn-in. It cannot repair burn-in, and it does not replace the monitor's own pixel refresh, which often runs in standby only. See [black screens and burn-in](/guides/oled-black-screen/).`],
@@ -540,8 +542,8 @@ BlackCurtain does not collect any data about you.
 
 - It makes no network connections. There are no analytics, no crash reports, no update checks, no ads and no accounts.
 - It does not capture, record or save the picture on your screen.
-- While the screen is black it checks mouse and keyboard input on your PC, only to notice when you want the picture back. Nothing you type is stored or sent.
-- Your settings are kept in one file on your PC, \`%LOCALAPPDATA%\\BlackCurtain\\settings.ini\`. It holds your choices, the model codes of your monitors and, if you added them, the ids of remote-control devices. Delete the file to remove it all.
+- While the screen is black it checks mouse and keyboard input on your PC, only to notice when you want the picture back. The idle timer only notes that a mouse or keyboard was used, not which key. Nothing you type is stored or sent.
+- Your settings are kept in one file on your PC, \`%LOCALAPPDATA%\\BlackCurtain\\settings.ini\`. It holds your choices, the model codes of your monitors and, if you added them, the ids of remote-control devices. Delete the file to remove it all. With the Microsoft Store version, Windows keeps this file inside the app's own data folder and removes it when you uninstall BlackCurtain.
 - The help icon opens a page on GitHub in your browser. GitHub's own privacy policy applies there.
 
 If you get BlackCurtain from the Microsoft Store, Microsoft handles the download and any payment under its own privacy policy.
