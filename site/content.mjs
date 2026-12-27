@@ -4,7 +4,7 @@ export const SITE = {
   origin: "https://blackcurtain.pages.dev",
   name: "BlackCurtain",
   tagline: "Your monitor goes black. Your AI still sees the screen.",
-  updated: "2026-12-22",
+  updated: "2026-12-27",
   published: "2026-12-22",
 
   // One sentence that the pages, the search snippet and llms.txt all share.
@@ -12,7 +12,7 @@ export const SITE = {
     "BlackCurtain is a small Windows app that turns your monitors black while the PC keeps working, " +
     "so that AI agents, remote desktop apps, recordings and capture cards still get the normal picture.",
 
-  store: "", // the Microsoft Store address; while it is empty the site says "Coming to the Microsoft Store"
+  store: "https://apps.microsoft.com/detail/9PPH7T2TZB6N", // the Microsoft Store address; while it is empty the site says "Coming to the Microsoft Store"
   github: "https://github.com/Gaojikuaileren/BlackCurtain",
   email: "freeketchup@icloud.com",
   author: { name: "Shipeng Ouyang", url: "https://github.com/Gaojikuaileren" },
@@ -503,7 +503,7 @@ export const FAQ = [
     ["difference-monitor-off", "Why not just switch the monitor off?", `Often you can, and then you do not need BlackCurtain. It helps when something still needs the picture: an AI agent, a remote session, a recording. Many monitors vanish from Windows when they are switched off, windows jump to other screens, and an agent or a remote session can lose its picture. With BlackCurtain the monitor stays connected and is simply black. There is a [comparison of all the ways](/guides/black-screen-or-monitor-off/).`],
     ["languages", "Which languages does it support?", `All of them, because the interface has no words. It uses icons, the monitor names that Windows reports, and the key names of your keyboard. The [icon reference](/docs/icons/) explains each icon in English. Screen readers get English names for the buttons.`],
     ["requirements", "Which versions of Windows does it need?", `Windows 10 version 2004 or newer, or Windows 11, on a 64-bit Intel or AMD PC. Older versions of Windows cannot leave a window out of screen captures, so remote viewers would only see black.`],
-    ["where-to-get", "Where can I get it?", `It is coming to the Microsoft Store. It is not available yet. The [project on GitHub](https://github.com/Gaojikuaileren/BlackCurtain) will have the news.`],
+    ["where-to-get", "Where can I get it?", `In the [Microsoft Store](https://apps.microsoft.com/detail/9PPH7T2TZB6N). You pay once, there is no subscription. The manual and the place to report problems are on [GitHub](https://github.com/Gaojikuaileren/BlackCurtain).`],
   ]],
   ["AI agents and overnight jobs", [
     ["ai-screenshots", "Can an AI agent still take screenshots while the screen is black?", `Yes. An agent that takes screenshots through Windows gets the normal picture, because Windows leaves the black window out of every screen capture. Its clicks and typing reach the programs as usual. The only addition is a small mark at the top of the picture, and you can turn it off. See [AI agents and a black monitor](/guides/ai-agent-black-screen/).`],

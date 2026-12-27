@@ -3,7 +3,7 @@
 > BlackCurtain is a small Windows app that turns your monitors black while the PC keeps working, so that AI agents, remote desktop apps, recordings and capture cards still get the normal picture.
 
 - Needs Windows 10 (version 2004 or newer) or Windows 11, on x64.
-- Status: not released yet. It is coming to the Microsoft Store.
+- Status: available in the Microsoft Store: https://apps.microsoft.com/detail/9PPH7T2TZB6N
 - Made for three situations: an AI agent uses the PC for hours through screenshots and clicks; a build, render or test runs overnight; somebody uses the PC through a remote desktop app.
 - How it works: each monitor is covered by a black window that Windows leaves out of screen captures. A monitor that shares its picture with a capture card can be disconnected for that time instead.
 - Tested with the screen capture functions of Windows (desktop duplication, Windows graphics capture, GDI), with Parsec, a capture card and NVIDIA graphics. Single AI apps and other remote programs should work but are not tested one by one yet.

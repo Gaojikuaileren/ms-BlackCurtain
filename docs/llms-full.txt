@@ -546,7 +546,7 @@ Windows 10 version 2004 or newer, or Windows 11, on a 64-bit Intel or AMD PC. Ol
 
 ### Where can I get it?
 
-It is coming to the Microsoft Store. It is not available yet. The [project on GitHub](https://github.com/Gaojikuaileren/BlackCurtain) will have the news.
+In the [Microsoft Store](https://apps.microsoft.com/detail/9PPH7T2TZB6N). You pay once, there is no subscription. The manual and the place to report problems are on [GitHub](https://github.com/Gaojikuaileren/BlackCurtain).
 
 ## AI agents and overnight jobs
 

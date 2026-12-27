@@ -10,7 +10,7 @@ BlackCurtain is a small Windows app that turns your monitors black while the PC 
 | [Your project runs all night](https://blackcurtain.pages.dev/guides/overnight-oled/) | The PC stays awake, and your OLED monitor does not light an empty room |
 | [You connect from somewhere else](https://blackcurtain.pages.dev/guides/black-screen-while-remote/) with Parsec, Sunlogin or another app | You see everything, and nobody at home reads along |
 
-> **Not released yet.** It is coming to the Microsoft Store.
+> **[Get it from the Microsoft Store](https://apps.microsoft.com/detail/9PPH7T2TZB6N)**. You pay once, there is no subscription.
 >
 > [Website](https://blackcurtain.pages.dev/) · [Manual](https://blackcurtain.pages.dev/docs/) · [Questions and answers](https://blackcurtain.pages.dev/faq/) · [Report a problem](https://github.com/Gaojikuaileren/BlackCurtain/issues)
 
