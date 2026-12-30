@@ -1,0 +1,105 @@
+/* mobile-base.css：手机底子。放在项目自己的样式前面。配 mobile-base.js 用。
+   全部用最低优先级写，项目里的类可以盖过它；盖错了 check.js 会报。 */
+
+:root {
+  /* 浏览器真正露出来的高度。脚本会换成实际像素；没有脚本时用 svh。不要用 100vh。 */
+  --app-h: 100vh;
+  /* 只在载入和转屏时更新，地址栏收起、出来都不变。整页滚动的页面上，大块的高度用它 */
+  --stage-h: var(--app-h);
+  /* 键盘弹出后还看得见的高度，和它离顶部的距离（脚本写） */
+  --vv-h: var(--app-h);
+  --vv-top: 0px;
+  --kb: 0px;
+  /* 刘海、状态栏、底部横条。项目里只用这四个变量，检查时才能模拟 */
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+}
+@supports (height: 100svh) { :root { --app-h: 100svh; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; }
+img, svg, video, canvas { max-width: 100%; }
+
+/* 不许双指缩放、双击放大。必须写在所有元素上：会滚动的框不看外层的设置。
+   要自己处理手势的元素（画布、拖动条）写 touch-action: none。 */
+* { touch-action: pan-x pan-y; }
+/* 在别的网站的嵌入页里双指放大管不到。真放大了，要让人缩得回来（脚本加这个类） */
+html.mb-zoomed, html.mb-zoomed * { touch-action: manipulation !important; }
+
+/* 长按不选中、不弹系统菜单 */
+* {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+img, svg, video, canvas, a { -webkit-user-drag: none; }
+
+/* 触屏上不画焦点框：弹窗打开后脚本把焦点给按钮，有的浏览器会画框，看着像被选中。
+   用键盘（Tab、方向键）走的时候照画，输入框一直画。 */
+@media (pointer: coarse) {
+  html:not(.mb-keys) :focus-visible:not(input, textarea, select, [contenteditable]) { outline: 0 !important; }
+}
+
+/* 能选中的只有：输入框，和加了 .selectable 的（要复制的地址、代码、长文章） */
+input, textarea, [contenteditable]:not([contenteditable="false"]),
+[contenteditable]:not([contenteditable="false"]) *,
+.selectable, .selectable * {
+  -webkit-user-select: text;
+  user-select: text;
+}
+.selectable img, .selectable svg, .selectable video, .selectable canvas {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 小于 16px 的输入框，iPhone 一点就把整页放大 */
+input, select, textarea { font-size: max(16px, 1em); }
+
+/* ── 一屏页面：<html class="one-screen">，里面一个 .app-screen ──
+   页面本身不滚动；内容多的那一块加 .app-scroll，在框内滚动。 */
+.one-screen, .one-screen body {
+  height: var(--app-h);
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.app-screen {
+  display: flex;
+  flex-direction: column;
+  height: var(--app-h);
+  padding: var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);
+  overflow: hidden;
+}
+.app-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+/* 只在一屏页面里写 contain：整页会滚时，没东西可滚的列表会把手指留住 */
+.one-screen .app-scroll { overscroll-behavior: contain; }
+/* 键盘弹出时，整个界面缩到键盘上方 */
+.kb-open .app-screen {
+  height: var(--vv-h);
+  transform: translateY(var(--vv-top));
+  padding-bottom: 0;
+}
+
+/* 整页滚动的页面上，固定在底部的条 */
+.app-bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 var(--safe-r) var(--safe-b) var(--safe-l);
+}
+
+/* 手机横着拿，放不下一屏：退回整页滚动。高度用 --stage-h，地址栏一收按键才不会跳开 */
+@media (orientation: landscape) and (max-height: 519.98px) {
+  .one-screen, .one-screen body { height: auto; overflow: visible; }
+  .app-screen { height: auto; min-height: var(--stage-h); overflow: visible; }
+  .app-scroll, .one-screen .app-scroll { overflow: visible; overscroll-behavior: auto; }
+}

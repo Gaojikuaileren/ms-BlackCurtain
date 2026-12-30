@@ -78,8 +78,10 @@ function jsonLd(page) {
 /* ------------------------------------------------------------------ page shell */
 
 const MARK = fs.readFileSync(path.join(OUT, "favicon.svg"), "utf8").replace("<svg ", '<svg class="mark" aria-hidden="true" ').trim();
+// The Microsoft logo, in its own four colours.
+const MS_LOGO = `<svg class="ms" viewBox="0 0 21 21" aria-hidden="true"><path fill="#f25022" d="M0 0h10v10H0z"/><path fill="#7fba00" d="M11 0h10v10H11z"/><path fill="#00a4ef" d="M0 11h10v10H0z"/><path fill="#ffb900" d="M11 11h10v10H11z"/></svg>`;
 const CTA = SITE.store
-  ? `<a class="btn" href="${SITE.store}" target="_blank" rel="noopener">Get it from the Microsoft Store</a>`
+  ? `<a class="btn" href="${SITE.store}" target="_blank" rel="noopener">${MS_LOGO}Get it from the Microsoft Store</a>`
   : `<span class="btn soon">Coming to the Microsoft Store</span>`;
 
 function shell(page) {
@@ -91,7 +93,7 @@ function shell(page) {
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(page.description)}" />
 <link rel="canonical" href="${here}" />
@@ -114,7 +116,9 @@ ${!page.path && SITE.googleVerification ? `<meta name="google-site-verification"
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="${SITE.name}. ${SITE.tagline}" />
 <meta name="twitter:card" content="summary_large_image" />
-${page.markdown ? `<link rel="alternate" type="text/markdown" href="/${page.path}index.md" />\n` : ""}<link rel="stylesheet" href="/site.css" />
+${page.markdown ? `<link rel="alternate" type="text/markdown" href="/${page.path}index.md" />\n` : ""}<link rel="stylesheet" href="/mobile-base.css" />
+<link rel="stylesheet" href="/site.css" />
+<script src="/mobile-base.js"></script>
 ${jsonLd(page)}
 </head>
 <body>
@@ -147,7 +151,7 @@ function prose({ path: p, title, description, body, section, crumbs, type, schem
   pages.push({ path: p, title, description, section, crumbs, type, schema,
     markdown: `# ${title}\n\n${description}\n\n${source.replace(/^:::(\w*).*$/gm, "").replace(/\]\(\//g, `](${SITE.origin}/`).replace(/<\/?kbd>/g, "").replace(/\n{3,}/g, "\n\n").trim()}\n`,
     text: plain(source),
-    html: `<div class="wrap page${side ? " with-side" : ""}">${side}<article><p class="crumbs">${trail}</p><h1>${esc(title)}</h1><p class="lede">${esc(description)}</p>${
+    html: `<div class="wrap page${side ? " with-side" : ""}">${side}<article class="selectable"><p class="crumbs">${trail}</p><h1>${esc(title)}</h1><p class="lede">${esc(description)}</p>${
       toc.length > 3 ? `<nav class="toc" aria-label="On this page">${toc.filter((t) => t.level === 2).map((t) => `<a href="#${t.id}">${esc(t.text)}</a>`).join("")}</nav>` : ""}${html}</article></div>` });
 }
 
@@ -174,7 +178,7 @@ pages.push({ path: "faq/", title: "Questions and answers", metaTitle: "BlackCurt
   description: "Short answers about BlackCurtain: AI agents and screenshots, overnight jobs, remote desktop, capture cards, power use, OLED burn-in, safety and privacy.",
   schema: { mainEntity: faqAll.map(([id, q, a]) => ({ "@type": "Question", "@id": url(`faq/#${id}`), name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })) },
   markdown: `# Questions and answers\n\n${FAQ.map(([t, items]) => `## ${t}\n\n${items.map(([, q, a]) => `### ${q}\n\n${a.replace(/\]\(\//g, `](${SITE.origin}/`)}`).join("\n\n")}`).join("\n\n")}\n`,
-  html: `<div class="wrap page"><article><h1>Questions and answers</h1>${FAQ.map(([t, items]) =>
+  html: `<div class="wrap page"><article class="selectable"><h1>Questions and answers</h1>${FAQ.map(([t, items]) =>
     `<h2>${esc(t)}</h2>${items.map(([id, q, a]) => `<section class="qa" id="${id}"><h3>${esc(q)}</h3>${md(a).html}</section>`).join("")}`).join("")}</article></div>` });
 
 /* ------------------------------------------------------------------ home */
@@ -265,7 +269,7 @@ for (const p of pages) {
 }
 write("404.html", shell({ path: "404.html", title: "Page not found", description: "This page does not exist.", noindex: true, crumbs: [["Not found", "404.html"]],
   html: `<div class="wrap page"><article><h1>Nothing here</h1><p class="lede">This page does not exist. The <a href="/docs/">manual</a> or the <a href="/">home page</a> may help.</p></article></div>` }));
-fs.copyFileSync(path.join(HERE, "site.css"), path.join(OUT, "site.css"));
+for (const f of ["mobile-base.css", "mobile-base.js", "site.css"]) fs.copyFileSync(path.join(HERE, f), path.join(OUT, f));
 
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${url(p.path)}</loc><lastmod>${updated}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 
@@ -312,7 +316,7 @@ write("site.webmanifest", JSON.stringify({ name: SITE.name, short_name: SITE.nam
 write("_headers", `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
 /*.png
   Cache-Control: public, max-age=604800
